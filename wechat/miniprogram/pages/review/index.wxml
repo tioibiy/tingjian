@@ -1,0 +1,204 @@
+<view class="page review">
+  <block wx:if="{{!kind}}">
+    <view class="hero">
+      <view class="eyebrow">听见 · 人工评估</view>
+      <view class="title">核听与盲听</view>
+      <view class="subtitle">核对原始录音，或用耳朵比较模型的表现。各项进度单独保存在当前设备。</view>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view wx:if="{{busy}}" class="hint loading">正在读取试听清单…</view>
+    <view class="line preview-link" bindtap="open" data-kind="demo" hover-class="tap">
+      <view>
+        <view class="heading">先听一组犬叫</view>
+        <view class="hint">内置 A/B 试听，离线也能评分。</view>
+      </view>
+      <view class="count">试听 ›</view>
+    </view>
+    <block wx:for="{{tasks}}" wx:key="key">
+      <view wx:if="{{index === 0 || index === 4}}" class="label group-label">{{index === 0 ? '录音核听' : '盲听评分'}}</view>
+      <view class="card task {{index === 0 ? 'feature' : ''}}" bindtap="open" data-kind="{{item.key}}" hover-class="tap">
+        <view class="line">
+          <view class="heading">{{item.title}}</view>
+          <view class="count">{{item.count}}  ›</view>
+        </view>
+        <view class="hint">{{item.detail}}</view>
+      </view>
+    </block>
+    <navigator class="line records-link" url="/pages/results/index" hover-class="tap">
+      <view>
+        <view class="heading">实验记录</view>
+        <view class="hint">离线查看四项实验的结果与来源。</view>
+      </view>
+      <view class="count">查看 ›</view>
+    </navigator>
+  </block>
+  <block wx:else>
+    <view class="line">
+      <view class="link" bindtap="back">‹ 任务列表</view>
+      <view wx:if="{{kind !== 'soundscape'}}" class="link" bindtap="exportFile">{{kind === 'codec' ? '导出 CSV' : '导出 JSON'}}</view>
+    </view>
+    <view class="heading task-name">{{task.title}}</view>
+    <view wx:if="{{demo}}" class="hint">离线示例取自第 6 组，评分单独保存。连接电脑后可在任务列表打开完整 6 组。</view>
+    <view wx:if="{{kind !== 'soundscape'}}" class="hint stat">{{stat}}</view>
+    <view wx:if="{{!saved}}" class="error">设备暂存失败，请及时导出记录。</view>
+    <view wx:if="{{kind === 'rare'}}" class="line options">
+      <picker range="{{filters}}" value="{{filter}}" data-key="filter" bindchange="changeFilter"><view class="select">{{filters[filter]}} ▾</view></picker>
+      <picker range="{{species}}" value="{{sp}}" data-key="sp" bindchange="changeFilter"><view class="select">{{species[sp]}} ▾</view></picker>
+    </view>
+    <view wx:if="{{kind === 'lora'}}" class="line options">
+      <view class="select {{mode === 'strength' ? 'chosen' : ''}}" bindtap="modeChange" data-mode="strength">四版本强度</view>
+      <view class="select {{mode === 'clipping' ? 'chosen' : ''}}" bindtap="modeChange" data-mode="clipping">两版本波形</view>
+    </view>
+    <view wx:if="{{kind === 'soundscape'}}" class="card">
+      <view class="eyebrow">预留声景 · {{metrics.n}} 段</view>
+      <view class="heading">首选命中率从 37.0% 升至 65.9%</view>
+      <view class="hint">声景版命中 {{metrics.correct}} 段。模型采纳的 {{metrics.accepted}} 个判断中有 {{metrics.accepted_correct}} 个正确。以下两段均在人工标出的发声区间内评测。</view>
+    </view>
+    <view class="nav">
+      <button class="turn" disabled="{{!idx}}" bindtap="step" data-step="-1">‹</button>
+      <picker class="jump" range="{{choices}}" value="{{idx}}" bindchange="jump">
+        <view class="jumpline">{{idx+1}} / {{total}}　{{kind === 'paired' ? '选择配对' : row.title}} ▾</view>
+      </picker>
+      <button class="turn" disabled="{{idx+1 === total}}" bindtap="step" data-step="1">›</button>
+    </view>
+    <view wx:if="{{kind === 'soundscape'}}" class="card">
+      <view class="heading">{{row.title}}</view>
+      <view class="info">{{row.info}}</view>
+      <button class="btn" bindtap="play">{{playing === 'full' ? '停止' : '播放样例'}}</button>
+      <view class="hint">{{row.credit}}</view>
+      <view class="hint">CEB v1.1 作者 · CC BY 4.0 · 试听版已调整增益</view>
+    </view>
+    <block wx:elif="{{!isBlind}}">
+      <view class="card">
+        <view class="line">
+          <view class="heading">{{isPet ? row.audio_id : row.name}}</view>
+          <text class="badge">{{result}}</text>
+        </view>
+        <block wx:if="{{isPet}}">
+          <view class="hint">{{row.author}} · {{row.license}} · {{row.length}} 秒</view>
+          <view wx:if="{{kind === 'full'}}" class="{{row.flags ? 'error' : 'hint'}}">技术检查 {{row.flags || '通过'}} · {{row.labels}} {{row.candidate_caption}}</view>
+        </block>
+        <block wx:else>
+          <view class="hint">{{row.species}} · 弱标注提示为{{row.hintName}}</view>
+          <view class="hint">{{row.parent_id}} · {{row.start_seconds}} 至 {{row.end_seconds}} 秒 · 增益 {{row.gain_db}} dB</view>
+        </block>
+        <view class="line options">
+          <button class="btn" bindtap="play" data-clip="{{true}}">{{playing === 'clip' ? '停止' : '播放选区'}}</button>
+          <button class="btn secondary" bindtap="play">{{playing === 'full' ? '停止' : '从头播放'}}</button>
+        </view>
+        <slider min="0" max="{{(row.duration || row.duration_seconds) * 1000}}" step="1" value="{{position}}" bindchange="seek"
+                activeColor="#146958" backgroundColor="#e1ebe5" block-color="#146958" block-size="16"/>
+        <view class="line">
+          <view class="hint">{{at}} / {{row.length}} 秒</view>
+          <view class="link" bindtap="fromCursor">{{playing === 'cursor' ? '停止' : '从游标播放'}}</view>
+        </view>
+        <view class="line bounds">
+          <view>
+            <view class="label">起点 · 秒</view>
+            <input class="input" type="digit" value="{{isPet ? form.start_seconds : form.begin}}" data-key="{{isPet ? 'start_seconds' : 'begin'}}" bindinput="input"/>
+            <view class="link" data-key="{{isPet ? 'start_seconds' : 'begin'}}" bindtap="mark">取当前起点</view>
+          </view>
+          <view>
+            <view class="label">终点 · 秒</view>
+            <input class="input" type="digit" value="{{isPet ? form.end_seconds : form.end}}" data-key="{{isPet ? 'end_seconds' : 'end'}}" bindinput="input"/>
+            <view class="link" data-key="{{isPet ? 'end_seconds' : 'end'}}" bindtap="mark">取当前终点</view>
+          </view>
+        </view>
+        <view class="line">
+          <view class="link" bindtap="restore">恢复建议区间</view>
+          <view class="link" data-vote="" bindtap="decide">撤回结论</view>
+        </view>
+      </view>
+      <view wx:if="{{isPet}}" class="card">
+        <view class="heading">听到了什么？</view>
+        <view class="choices">
+          <view wx:for="{{animalOptions}}" wx:key="key" class="option {{form.observed_animal === item.key ? 'chosen' : ''}}"
+                bindtap="input" data-key="observed_animal" data-value="{{item.key}}">{{item.label}}</view>
+        </view>
+        <input class="input" placeholder="叫声类型" value="{{form.call_type}}" data-key="call_type" bindinput="input"/>
+        <view wx:for="{{petScores}}" wx:key="key" wx:for-item="f" class="line score">
+          <view>{{f.label}}</view>
+          <view class="choices">
+            <view wx:for="{{f.choices}}" wx:key="*this" class="point {{f.value === item ? 'chosen' : ''}}"
+                  data-key="{{f.key}}" data-value="{{item}}" bindtap="input">{{item}}</view>
+          </view>
+        </view>
+        <view class="hint">保留 0.3 至 5 秒，目标与标签相符，自然度至少 4 分，人声和音乐干扰均为 0 分。</view>
+        <input class="input" placeholder="审核人" data-key="reviewer" value="{{form.reviewer}}" bindinput="input"/>
+        <textarea class="input note" placeholder="用英文描述选区内的声音，至少 8 个字符" maxlength="500" data-key="caption" value="{{form.caption}}" bindinput="input"/>
+        <view class="line options">
+          <button class="btn secondary" data-vote="reject" bindtap="decide">{{kind === 'priority' ? '剔除并候补' : '剔除'}}</button>
+          <button class="btn" data-vote="accept" bindtap="decide">确认并保留</button>
+        </view>
+        <text class="hint source" user-select>FSD50K · {{row.source_url}}</text>
+      </view>
+      <block wx:else>
+        <view class="card">
+          <view class="heading">叫声符合提示吗？</view>
+          <textarea class="input note" placeholder="记录发声位置或其他声音" maxlength="500" data-key="note" value="{{form.note}}" bindinput="input"/>
+          <view class="choices">
+            <view class="option {{form.decision === 'match' ? 'chosen' : ''}}" data-vote="match" bindtap="decide">符合提示</view>
+            <view class="option {{form.decision === 'uncertain' ? 'chosen' : ''}}" data-vote="uncertain" bindtap="decide">存疑</view>
+            <view class="option {{form.decision === 'reject' ? 'chosen' : ''}}" data-vote="reject" bindtap="decide">排除</view>
+          </view>
+          <text class="hint source" user-select>CEB v1.1 · CC BY 4.0 · {{row.url}}</text>
+        </view>
+        <view class="card">
+          <view class="heading">XC 强标注参考</view>
+          <view class="hint">参考片段使用原始音量。</view>
+          <view wx:for="{{refs}}" wx:key="id" class="reference">
+            <view class="link" bindtap="play" data-src="{{item.src}}" data-ref="{{true}}">{{playing === item.src ? '停止' : '播放'}} · {{item.name}} · {{item.hintName}}</view>
+            <view class="hint">{{item.parent_id}} · {{item.recorder}}</view>
+            <text class="source hint" user-select>{{item.url}}　{{item.license}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <block wx:else>
+      <view class="card">
+        <view wx:if="{{row.prompt}}" class="prompt">{{row.prompt}}</view>
+        <view wx:if="{{kind === 'paired'}}" class="hint">按听感打 1 至 5 分，越高越好。控制符合度衡量叫声的次数和节奏与提示词是否一致。存疑项可留空。</view>
+        <view wx:elif="{{kind === 'codec'}}" class="hint">每组包含原音与重建录音，顺序已随机化。自然度 5 分表示很自然，金属感 5 分表示很明显。请保持音量固定。</view>
+        <view wx:else class="hint">自然度和条件符合度越高越好。金属感与背景污染越明显，评分越高。请保持音量固定。</view>
+        <input wx:if="{{kind !== 'codec'}}" class="input" placeholder="听评者代号" maxlength="80" value="{{person}}" bindinput="personChange"/>
+        <text wx:else class="hint source" user-select>{{row.author}} · {{row.license}} · {{row.source_url}}</text>
+        <text wx:if="{{demo}}" class="hint source" user-select>原作 dog_barking.wav。试听版包含响度匹配和模型重建，转存为双声道 PCM。许可见 https://creativecommons.org/licenses/by/3.0/</text>
+        <view class="line options quick">
+          <button wx:for="{{samples}}" wx:key="id" class="btn {{playing === item.src ? '' : 'secondary'}}" data-src="{{item.src}}" bindtap="play">{{playing === item.src ? '停止' : '听'}} {{item.slot}}</button>
+        </view>
+      </view>
+      <view wx:for="{{samples}}" wx:key="id" wx:for-item="sample" class="card">
+        <view class="line">
+          <view class="heading">版本 {{sample.slot}}</view>
+          <view class="link" data-src="{{sample.src}}" bindtap="play">{{playing === sample.src ? '停止播放' : '播放录音'}}</view>
+        </view>
+        <view wx:for="{{sample.scores}}" wx:key="key" wx:for-item="f" class="line score">
+          <view>{{f.label}}</view>
+          <view class="choices">
+            <view wx:for="{{f.choices}}" wx:key="*this" class="point {{f.value === item ? 'chosen' : ''}}"
+                  data-id="{{sample.id}}" data-key="{{f.key}}" data-value="{{item}}" bindtap="rate">{{item}}</view>
+            <view wx:if="{{kind === 'lora'}}" class="point {{f.value === 'na' ? 'chosen' : ''}}"
+                  data-id="{{sample.id}}" data-key="{{f.key}}" data-value="na" bindtap="rate">?</view>
+          </view>
+        </view>
+        <view class="hint">再次点击可清除评分。{{kind === 'lora' ? '问号表示难以判断。' : ''}}</view>
+        <input wx:if="{{kind === 'paired'}}" class="input" placeholder="实际听到的类别" value="{{sample.heard}}" data-id="{{sample.id}}" data-key="heard_label" bindinput="rate"/>
+        <textarea class="input note" placeholder="记录具体听感" maxlength="1000" value="{{sample.note}}" data-id="{{sample.id}}"
+                  data-key="{{kind === 'lora' ? 'note' : 'notes'}}" bindinput="rate"/>
+      </view>
+      <view wx:if="{{kind === 'paired'}}" class="card">
+        <view class="heading">整体更喜欢哪一段？</view>
+        <picker range="{{prefLabels}}" value="{{preference}}" bindchange="prefer"><view class="select">{{prefLabels[preference]}} ▾</view></picker>
+        <view class="line">
+          <view class="link" data-type="csv" bindtap="exportFile">导出 CSV</view>
+          <view class="link" bindtap="importPairs">导入 JSON</view>
+          <view class="link danger" bindtap="resetPairs">清空评分</view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{kind !== 'soundscape'}}" class="line options foot">
+      <button class="btn secondary" bindtap="todo">下一个待评</button>
+      <button class="btn" bindtap="exportFile">{{kind === 'codec' ? '导出 CSV' : '导出 JSON'}}</button>
+    </view>
+  </block>
+</view>

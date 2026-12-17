@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Moto 等开饭",
+    "mode": "cat",
+    "path": "media/pet-scene-47618.mp3",
+    "author": "neonaeon",
+    "origin": "https://freesound.org/people/neonaeon/sounds/47618/",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0/",
+    "edits": "原录音 2.2 至 4.15 秒，经 195 Hz 高通处理。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "d67ea71205d97bc0873e787c1d29b66535bcfb6ce8bb372d689c762c8a3628aa",
+    "context": "录音者正准备喂猫，Moto 在旁边叫。"
+  },
+  {
+    "title": "林间的沼泽山雀",
+    "mode": "bird",
+    "path": "birds/marsh-tit.wav",
+    "author": "wilmet sebastien",
+    "origin": "https://xeno-canto.org/764837",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edits": "原录音 0.43 至 1.65 秒。片段标注来自 CEB v1.1。该原录音已从索引移除。",
+    "sha256": "e2de6994663a93138aee9cf2e54a9f92a7301ed3a9662aed3755727d1870de77",
+    "context": "现场标注为沼泽山雀。这段录音已经从检索库单独留出。"
+  },
+  {
+    "title": "听到铃声的猫",
+    "mode": "cat",
+    "path": "media/pet-scene-165105.mp3",
+    "author": "applauseav",
+    "origin": "https://freesound.org/people/applauseav/sounds/165105/",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0/",
+    "edits": "原录音 2.55 至 4.95 秒，经 80 Hz 高通处理。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "87c04d0f072b9038f0c525f5b2d6265ad88defd2a10aabae978926ac750d41dc",
+    "context": "录音者摇铃后，猫跑过来叫了两声。"
+  },
+  {
+    "title": "厨房的鱼香",
+    "mode": "cat",
+    "path": "media/pet-scene-425182.mp3",
+    "author": "martinsbea",
+    "origin": "https://freesound.org/people/martinsbea/sounds/425182/",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0/",
+    "edits": "原录音 6.55 至 8.47 秒，经 195 Hz 高通处理。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "c5debfb4f77b1eb1c0361fc76c2febbc7c22fbd9a6789f7cb67872379e2b349c",
+    "context": "录音者刚做完鱼，猫闻到了香味。"
+  },
+  {
+    "title": "柴犬 · 低唤醒样本",
+    "mode": "shiba",
+    "path": "media/pet-shiba-287.mp3",
+    "author": "Tuan M. Dang et al.",
+    "origin": "https://github.com/tmdang1101/EmotionalCanines/blob/6b73c5fce55fc132e97db6a76899f8594a955f59/shiba/train/shiba_train_00287.wav",
+    "license": "CC BY-NC-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "edits": "EmotionalCanines 训练样例。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "51db1a21721f244e9533f32f35fce32f5af812684c75b2beb0cae5c46c360cf9",
+    "context": "听者标为低唤醒、正效价。训练片段。"
+  },
+  {
+    "title": "柴犬 · 高唤醒样本",
+    "mode": "shiba",
+    "path": "media/pet-shiba-49.mp3",
+    "author": "Tuan M. Dang et al.",
+    "origin": "https://github.com/tmdang1101/EmotionalCanines/blob/6b73c5fce55fc132e97db6a76899f8594a955f59/shiba/train/shiba_train_00049.wav",
+    "license": "CC BY-NC-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "edits": "EmotionalCanines 训练样例。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "6033ef36da82fccb127c9f986c13b45b741186256455a2ee96e8605df6f7d9d6",
+    "context": "听者标为高唤醒、正效价。训练片段。"
+  },
+  {
+    "title": "哈士奇 · 高唤醒样本",
+    "mode": "husky",
+    "path": "media/pet-husky-159.mp3",
+    "author": "Tuan M. Dang et al.",
+    "origin": "https://github.com/tmdang1101/EmotionalCanines/blob/6b73c5fce55fc132e97db6a76899f8594a955f59/husky/train/husky_train_00159.wav",
+    "license": "CC BY-NC-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "edits": "EmotionalCanines 训练样例。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "82d88d2bc7975e6eaa4315f842d07a9c47b957fb047b7cfbdcd35f7f9756a6c1",
+    "context": "听者标为高唤醒、正效价。训练片段。"
+  },
+  {
+    "title": "哈士奇 · 低唤醒样本",
+    "mode": "husky",
+    "path": "media/pet-husky-204.mp3",
+    "author": "Tuan M. Dang et al.",
+    "origin": "https://github.com/tmdang1101/EmotionalCanines/blob/6b73c5fce55fc132e97db6a76899f8594a955f59/husky/train/husky_train_00204.wav",
+    "license": "CC BY-NC-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "edits": "EmotionalCanines 训练样例。转单声道，调整响度并转为 24 kHz MP3。",
+    "sha256": "58dac21d6a4799d777cdda42f4405ace0cc44348e81a2a7964725c2c06946fa0",
+    "context": "听者标为低唤醒、正效价。训练片段。"
+  }
+]

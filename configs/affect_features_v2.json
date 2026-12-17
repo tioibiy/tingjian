@@ -1,0 +1,79 @@
+{
+  "schema_version": "animal-affect-features-config-v2",
+  "cpu_threads": 4,
+  "device": "cpu",
+  "datasets": {
+    "cat": {
+      "manifest": "data/catmeows_research/manifest.jsonl",
+      "manifest_sha256": "10b2eabb0ae28753c035c0ec387f95c1df3cf6b44a22a9881e7666aee21445c8",
+      "protocol": "runs/catmeows_context_v1/protocol.json",
+      "archive": "data/catmeows_research/dataset.zip",
+      "archive_sha256": "214000280e6ef33b10e39ef063ccc1f2f83d789ab57f2a5d111da63b06f659ae",
+      "expected_samples": 439
+    },
+    "dog": {
+      "manifest": "data/emotionalcanines_research/clean_manifest.jsonl",
+      "manifest_sha256": "20a35721d2af8d4cc2127deef60ad87876106741b4e6a70f51bc753878591917",
+      "expected_samples": 1390
+    }
+  },
+  "egemaps": {
+    "package": "opensmile",
+    "package_version": "2.6.0",
+    "feature_set": "eGeMAPSv02",
+    "feature_level": "Functionals",
+    "dimension": 88,
+    "input_rate": "native; no waveform normalization or added padding",
+    "missing_policy": "Preserve nonfinite engine results as NaN plus an explicit missing mask; no imputation or fitting during extraction. Engine-defined finite zeros remain zeros. Audit no-voicing separately."
+  },
+  "panns": {
+    "annotation_config": "configs/annotation_panns_calibrated_v1.json",
+    "checkpoint_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+    "hook": "fc_audioset forward-pre-hook: post-ReLU fc1 features before temporal mean",
+    "dimension": 2048,
+    "minimum_seconds": 0.32,
+    "padding": "Trailing zero padding at native rate to 0.32 seconds, then scipy resample_poly to 32000 Hz; identical ordering to V1 canine extraction",
+    "time_grid_seconds": 0.32,
+    "time_interpretation": "Nominal downsampled grid, not exact receptive-field boundaries; CNN receptive fields include surrounding audio",
+    "pooling": "Uniform mean, population standard deviation, maximum over nonempty original-audio-overlapping frames; partially padded frame retained and explicitly marked",
+    "legacy_mean": "Torch mean of all hook frames, matching V1 without batch padding"
+  },
+  "beats": {
+    "source_directory": "vendor/beats_v2",
+    "source_manifest": "vendor/beats_v2/source_manifest.json",
+    "source_revision": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+    "checkpoint": "models/beats/BEATs_iter3.pt",
+    "checkpoint_sha256": "8d1b234032a9ccff353612dc6c20982346dc2968b205b79d97303eb5e77bfb34",
+    "download_manifest": "models/beats/download_manifest.json",
+    "checkpoint_provenance": "Pinned third-party public mirror; published mirror LFS hash verified, inaccessible original independent hash not verified",
+    "mirror_repository": "lpepino/beats_ckpts",
+    "mirror_revision": "a2ddb6b0411c39942ae144a6414872e14e5a4329",
+    "sample_rate": 16000,
+    "chunk_seconds": 4.8,
+    "input_patch_size": 16,
+    "fbank_frame_length_seconds": 0.025,
+    "fbank_frame_shift_seconds": 0.01,
+    "patch_step_seconds": 0.16,
+    "patch_support_seconds": 0.175,
+    "dimension": 768,
+    "padding": "Pad each chunk only enough to cover its final sample in complete 16-frame patches; mask tokens with zero overlap with original samples",
+    "time_frequency_policy": "Official Conv2D output [B,D,time_patch,frequency_patch], then transformer flattened in that same order; average eight frequency patches per time step after transformer",
+    "pooling": "Uniform mean and population standard deviation over valid time patches; partial patches retained with explicit coverage_fraction; no full-padding token contributes"
+  },
+  "protected_dependencies": {
+    "torch": "2.8.0+cpu",
+    "torchaudio": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "soundfile": "0.14.0"
+  },
+  "limitations": [
+    "Feature extraction never fits a scaler or missing-value imputer and never uses labels or split membership as model inputs.",
+    "Any imputation, normalization, PCA or classifier fitting must use the current training subset only.",
+    "Upsampling 8 kHz cat audio cannot restore frequencies above its original 4 kHz Nyquist limit.",
+    "PANNs and BEATs pretraining-source overlap with these recordings has not been independently excluded.",
+    "No inference of animal intent or direct subjective emotional ground truth is supported.",
+    "Short partially padded tokens contain less original audio than ordinary tokens; masks cannot undo their mixed receptive-field content."
+  ]
+}

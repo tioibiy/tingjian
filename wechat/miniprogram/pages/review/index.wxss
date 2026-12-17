@@ -1,0 +1,51 @@
+.review { padding-bottom: calc(46rpx + env(safe-area-inset-bottom)); }
+.review .line, .nav, .choices { display: flex; align-items: center; gap: 12rpx; }
+.review .line { justify-content: space-between; }
+.review .heading { margin: 0; }
+.review .hint { margin: 8rpx 0 0; line-height: 1.6; }
+.review .label { margin: 0; }
+.review .input { margin-top: 18rpx; width: 100%; box-sizing: border-box; }
+.review .btn { margin: 0; flex: 1; padding-left: 12rpx; padding-right: 12rpx; min-width: 0; }
+.review .group-label { margin: 36rpx 4rpx 18rpx; }
+.review .task-name { font-size: 42rpx; margin: 8rpx 0 10rpx; }
+.review .task { margin: 0 0 18rpx; }
+.review .records-link { background: #e2eee5; margin-top: 26rpx; border-radius: 26rpx; padding: 26rpx 28rpx; }
+.review .preview-link { background: #f5e9d7; border-radius: 26rpx; padding: 24rpx 28rpx; margin: 18rpx 0 0; }
+.review .preview-link .count { color: #895025; }
+.review .task.feature { background: #105948; border-color: #105948; }
+.review .feature .heading { color: white; }
+.review .feature .count { color: #fbe2be; }
+.review .feature .hint { color: #e1f3e8; }
+.review .count { font-size: 26rpx; color: #1b6c57; font-weight: 600; flex-shrink: 0; }
+.review .loading { text-align: center; padding: 26rpx 0; }
+.review .tap { opacity: .8; }
+.review .link { color: #146958; font-size: 26rpx; line-height: 1.5; font-weight: 600; padding: 16rpx 0; }
+.review .danger { color: #9d4b22; }
+.review .stat { color: #146958; white-space: pre-wrap; }
+.review .nav { margin: 26rpx 0 14rpx; }
+.review .turn { width: 70rpx; height: 70rpx; line-height: 62rpx; border-radius: 50%; margin: 0; padding: 0; color: #146958; background: #e0eee6; font-size: 44rpx; }
+.review .turn[disabled] { background: #eef1ea; color: #98a89d; }
+.review .turn::after { border: 0; }
+.review .jump, .review .options picker, .review .bounds > view { flex: 1; min-width: 0; }
+.review .jumpline, .review .select { border-radius: 18rpx; text-align: center; font-size: 26rpx; padding: 17rpx 12rpx; color: #1c4b3c; background: #e6efe9; }
+.review .select { flex: 1; margin: 14rpx 0 0; }
+.review .options { margin: 20rpx 0; }
+.review .bounds .input { margin-top: 6rpx; }
+.review .bounds { margin-top: 18rpx; }
+.review .note { height: 148rpx; padding: 18rpx 20rpx; line-height: 1.5; }
+.review .badge { color: #94511f; background: #fbeada; padding: 9rpx 18rpx; font-size: 24rpx; border-radius: 40rpx; }
+.review .choices { gap: 10rpx; margin-top: 14rpx; }
+.review .score { font-size: 26rpx; margin: 18rpx 0; }
+.review .score .choices { margin: 0; flex-shrink: 0; }
+.review .option, .review .point { text-align: center; color: #1e5b49; background: #edf4ef; font-weight: 600; }
+.review .option { flex: 1; padding: 17rpx 4rpx; border-radius: 16rpx; font-size: 26rpx; }
+.review .point { width: 61rpx; height: 64rpx; line-height: 64rpx; border-radius: 22rpx; font-size: 28rpx; }
+.review .chosen { color: white; background: #146958; }
+.review .prompt, .review .info { font-size: 28rpx; line-height: 1.7; margin-bottom: 20rpx; }
+.review .info { white-space: pre-line; margin-top: 15rpx; }
+.review .source { word-break: break-all; display: block; font-size: 22rpx; }
+.review .reference { margin-top: 20rpx; border-top: 1rpx solid #deebe3; }
+.review .reference .link { padding-bottom: 0; }
+.review .quick { margin-bottom: 0; }
+.review .quick .btn { font-size: 25rpx; padding: 0 4rpx; }
+.review .foot { margin-top: 32rpx; }

@@ -1,0 +1,124 @@
+<view class="page identify">
+  <view class="masthead">
+    <view class="wordmark"><view class="mark"><view></view><view></view><view></view><view></view></view>听见</view>
+    <view class="connect" bindtap="connection" role="button">
+      <view class="lamp {{connection}}"></view>
+      <text>{{connection === 'online' ? '电脑已连接' : connection === 'offline' ? '本机模式' : '连接中'}}</text><text class="arrow">›</text>
+    </view>
+  </view>
+  <view class="switcher">
+    <view wx:for="{{animals}}" wx:key="key" data-key="{{item.key}}" bindtap="changeAnimal"
+          class="animal {{animal === item.key ? 'chosen' : ''}}">{{item.name}}</view>
+  </view>
+  <view class="profile">
+    <text>{{animal === 'bird' ? animals[0].detail : animal === 'cat' ? animals[1].detail : animals[2].detail}}</text>
+    <view class="options" wx:if="{{animal !== 'cat'}}">
+      <text wx:for="{{animal === 'bird' ? models : breeds}}" wx:key="key" data-key="{{item.key}}" bindtap="switchOption"
+        class="option {{(animal === 'bird' ? model : breed) === item.key ? 'picked' : ''}}">{{item.name}}</text>
+    </view>
+    <text class="micro" wx:else>3种情境</text>
+  </view>
+  <view class="deck">
+    <view class="tape">
+      <view class="halo"></view><view class="halo inner"></view>
+      <view class="track-info">
+        <view class="track-name">{{recording ? '正在录音' : source.name}}</view>
+        <text class="duration">{{recording ? recordTime + ' / 5 秒' : source.duration || '待分析'}}</text>
+      </view>
+      <view class="track" bindtap="play" wx:if="{{!recording}}">
+        <view class="play-circle"><view class="{{playing ? 'pause' : 'triangle'}}"></view></view>
+        <view class="wave" wx:if="{{source.bars && source.bars.length}}">
+          <view wx:for="{{source.bars}}" wx:key="index" class="bar {{progress > index ? 'heard' : ''}}" style="height:{{item}}%"></view>
+        </view>
+        <view wx:else class="listentext">{{playing ? '点击停止' : '点击试听这段录音'}}</view>
+      </view>
+      <view class="track" wx:else bindtap="record">
+        <view class="play-circle"><view class="stop-square"></view></view>
+        <view class="rec-progress"><view style="width:{{recordTime * 20}}%"></view></view>
+      </view>
+    </view>
+    <view class="tools">
+      <view class="tool" bindtap="record"><view class="rec-icon {{recording ? 'live' : ''}}"></view>{{recording ? '结束录音' : '录音 5 秒'}}</view>
+      <view class="tool" bindtap="choose"><view class="file-icon"></view>选文件</view>
+      <view class="tool" bindtap="useDemo"><view class="demo-icon"><view></view><view></view><view></view></view>用示例</view>
+    </view>
+    <block wx:if="{{animal !== 'bird' && (source.type === 'demo' || source.type === 'local')}}">
+      <button wx:if="{{loading || recording}}" class="btn analyse" loading="{{loading}}" disabled>{{recording ? '录音中' : status}}</button>
+      <view wx:else class="pet-actions">
+        <button class="btn" bindtap="analyseOnDevice">本机识别</button>
+        <button class="btn secondary" wx:if="{{connection === 'online'}}" bindtap="analyse">电脑识别</button>
+        <button class="btn secondary" wx:elif="{{source.type === 'demo'}}" bindtap="previewDemo">查看示例结果</button>
+        <button class="btn secondary" wx:else bindtap="connection">连接电脑</button>
+      </view>
+      <view class="tip pet-tip">
+        <view wx:if="{{source.type === 'local' && connection === 'online'}}">本机分析时录音留在设备上，电脑识别会发送录音。</view>
+        <view wx:else>本机用轻量模型分析，录音留在设备上。</view>
+        <view wx:if="{{source.type === 'local'}}">本机支持0.2至10秒的录音，推荐使用WAV。</view>
+        <view wx:elif="{{connection !== 'online'}}">示例结果由电脑预先计算。</view>
+      </view>
+    </block>
+    <block wx:else>
+      <button class="btn analyse" loading="{{loading}}" disabled="{{loading || recording}}" bindtap="analyse">
+        {{loading ? status : recording ? '录音中' : connection !== 'online' && source.type === 'demo' && model === 'soundscape' ? '查看示例结果' : result ? '重新识别' : '开始识别'}}
+      </button>
+      <view class="tip" wx:if="{{connection === 'offline'}}" bindtap="connection">新鸟鸣由电脑识别，点此连接 <text>›</text></view>
+      <view class="tip" wx:else>电脑识别支持最长30秒、最大30 MB的录音</view>
+    </block>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+  <view class="card analysis" id="analysis" wx:if="{{result}}">
+    <view class="split">
+      <view class="heading">{{result.device ? '本机识别结果' : result.offline ? '示例识别记录' : '电脑识别结果'}}</view>
+      <text class="micro">{{result.device ? '轻量模型' : result.offline ? '预先计算' : source.duration}}</text>
+    </view>
+    <view class="group" wx:for="{{summary}}" wx:key="title" wx:for-item="group">
+      <view class="category">{{group.title}}</view>
+      <view class="primary-label">{{group.label}}</view>
+      <view wx:if="{{group.low_confidence}}" class="caution">
+        {{group.thresholdText ? '首选得分低于采纳阈值 ' + group.thresholdText + '，以下为候选。' : '模型置信度较低，请结合其他线索判断。'}}
+      </view>
+      <view class="score" wx:for="{{group.scores}}" wx:key="label">
+        <view class="split"><text>{{item.label}}</text><text class="number">{{item.text}}</text></view>
+        <view class="meter"><view class="fill {{index === 0 ? 'best' : ''}}" style="width:{{item.width}}%"></view></view>
+      </view>
+    </view>
+    <view class="hint notes">{{result.result.note}}</view>
+    <view class="exports">
+      <button class="secondary" data-kind="record" bindtap="save">导出 JSON</button>
+      <button class="secondary" wx:if="{{!result.offline}}" data-kind="audio" bindtap="save">保存原音</button>
+    </view>
+    <view class="credit" wx:if="{{source.credit}}">{{source.credit}}</view>
+  </view>
+  <view class="extras" wx:if="{{animal === 'bird'}}">
+    <view class="entry" bindtap="library">
+      <view class="badge"><view class="leaf"></view></view>
+      <view class="entrytext"><view class="entrytitle">中国鸟鸣库</view><view class="caption">检索录音，截取一段来识别</view></view><text class="arrow">›</text>
+    </view>
+    <view class="entry" bindtap="toggleCoverage">
+      <view class="badge amber"><view class="book"></view></view>
+      <view class="entrytext"><view class="entrytitle">识别范围</view><view class="caption">{{coverage.length}}个鸟种和7类鸣叫的训练分布</view></view>
+      <text class="arrow {{showCoverage ? 'down' : ''}}">›</text>
+    </view>
+    <view class="catalogue" wx:if="{{showCoverage}}">
+      <input class="input" placeholder="搜索鸟名、学名或鸣叫类型" value="{{search}}" bindinput="searchBirds" />
+      <view class="caption">按原版训练集统计。声景版另加入野外录音用于鸟种分类。</view>
+      <view wx:for="{{filtered}}" wx:key="latin" class="species">
+        <view class="entrytitle">{{item.name}}</view><view class="latin">{{item.latin}}</view>
+        <view class="caption">{{item.types}}</view>
+      </view>
+      <view class="hint" wx:if="{{!filtered.length}}">试试其他鸟名或鸣叫类型。</view>
+    </view>
+  </view>
+  <view class="history" wx:if="{{history.length}}">
+    <view class="split">
+      <view class="heading">电脑识别记录</view>
+      <view class="link" wx:if="{{history.length > 3}}" bindtap="toggleHistory">{{moreHistory ? '收起' : '查看全部'}}</view>
+    </view>
+    <block wx:for="{{history}}" wx:key="id">
+      <view wx:if="{{moreHistory || index < 3}}" class="history-item" bindtap="openHistory" data-id="{{item.id}}">
+        <view class="split"><view class="itemname">{{item.title}}</view><view class="micro">{{item.time}}</view></view>
+        <view class="caption">{{item.detail}}</view>
+      </view>
+    </block>
+  </view>
+</view>

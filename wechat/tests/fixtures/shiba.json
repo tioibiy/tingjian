@@ -1,0 +1,132 @@
+{
+  "id": "dcd9b8d2b854447e9a3d3a9afb11cc53",
+  "kind": "recognize",
+  "title": "柴犬评分 · 示例",
+  "status": "completed",
+  "message": "处理完成",
+  "created_at": "2026-12-13T12:21:08.014718+00:00",
+  "request": {
+    "animal": "dog",
+    "breed": "shiba",
+    "model": "original"
+  },
+  "audio_info": {
+    "duration_seconds": 0.576,
+    "sample_rate": 16000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.0029173039362592424,
+    "sha256": "63ff975944800560d732a517caf03af7cd3f78bb080de98a7030fa982bfbc7f5",
+    "waveform": [
+      22,
+      20,
+      28,
+      31,
+      21,
+      22,
+      48,
+      69,
+      81,
+      83,
+      87,
+      77,
+      53,
+      42,
+      29,
+      24,
+      23,
+      22,
+      20,
+      29,
+      29,
+      21,
+      24,
+      22,
+      23,
+      21,
+      28,
+      84,
+      96,
+      100,
+      98,
+      90,
+      77,
+      53,
+      39,
+      30,
+      29,
+      34,
+      29,
+      25,
+      23,
+      23,
+      25,
+      32,
+      25,
+      23,
+      20,
+      23
+    ],
+    "source": {
+      "credit": "EmotionalCanines · Dang 等 · ACM MM 2025 · CC BY-NC-SA 4.0",
+      "recording": "https://github.com/tmdang1101/EmotionalCanines",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "result": {
+    "summary": [
+      {
+        "title": "唤醒度",
+        "label": "低唤醒",
+        "low_confidence": false,
+        "scores": [
+          {
+            "label": "低唤醒",
+            "score": 0.8214081525391176
+          },
+          {
+            "label": "中唤醒",
+            "score": 0.10817498180357135
+          },
+          {
+            "label": "高唤醒",
+            "score": 0.0704168656573111
+          }
+        ]
+      },
+      {
+        "title": "效价",
+        "label": "中性",
+        "low_confidence": true,
+        "scores": [
+          {
+            "label": "负效价",
+            "score": 0.24640083011538189
+          },
+          {
+            "label": "中性",
+            "score": 0.40866660538526606
+          },
+          {
+            "label": "正效价",
+            "score": 0.34493256449935217
+          }
+        ]
+      }
+    ],
+    "note": "唤醒度和效价反映标注者对指定犬种声音的感受。"
+  },
+  "finished_at": "2026-12-13T12:21:21.983103+00:00",
+  "record_url": "/demo/shiba.json",
+  "audio_url": "/demo/shiba.wav",
+  "audio_extension": "wav",
+  "offline": true,
+  "playback_info": {
+    "duration_seconds": 0.576,
+    "sample_rate": 16000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.0029173039362592424,
+    "sha256": "63ff975944800560d732a517caf03af7cd3f78bb080de98a7030fa982bfbc7f5"
+  }
+}

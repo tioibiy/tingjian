@@ -1,0 +1,5 @@
+# Compatibility experiment: preserve the provided 2.8 framework pair.
+# A local CUDA suffix such as +cu128 matches these version constraints.
+# Upstream stable-audio-3 torch==2.7.1 will conflict unless explicitly adapted.
+torch==2.8.0
+torchaudio==2.8.0

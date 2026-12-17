@@ -1,0 +1,14 @@
+{
+  "backend": "stable-audio-3",
+  "model_id": "small-sfx-base",
+  "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+  "local_model_dir": "models/stable-audio-3-small-sfx-base",
+  "num_inference_steps": 50,
+  "guidance_scale": 7.0,
+  "negative_prompt": "",
+  "max_duration_seconds": 5,
+  "experiment_name": "cat_context_dog_affect_lora_v1",
+  "adapter_path": "animal-sound-studio/runs/condition_lora_v1/condition_lora.safetensors",
+  "adapter_sha256": "dfa91029674c3c16bbb4330d976fbe6c6bf5193fc7c9b2f338db28768acec0da",
+  "adapter_strength": 1.0
+}

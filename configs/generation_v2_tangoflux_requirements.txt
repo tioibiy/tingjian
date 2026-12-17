@@ -1,0 +1,12 @@
+# Isolated .venv-tangoflux only. Reuse the platform Torch 2.8.0+cu128;
+# do not replace Torch with the upstream 2.4 build that lacks this GPU support.
+transformers==4.44.0
+diffusers==0.30.0
+accelerate==0.34.2
+huggingface-hub==0.34.4
+tokenizers==0.19.1
+numpy==2.5.2
+safetensors==0.6.2
+soundfile==0.13.1
+sentencepiece==0.2.1
+PyYAML==6.0.2

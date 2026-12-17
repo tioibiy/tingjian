@@ -1,0 +1,18 @@
+{
+  "schema": "birdcall-local-release-v1",
+  "stage": "research",
+  "model_path": "runs/ceb_full_birdnet_v2/model.joblib",
+  "model_sha256": "e4f29d2f63239c769917c51a205c325c370334f90a65dfa4108f298b16c7662e",
+  "feature": "birdnet",
+  "note": "研究试运行：分组测试鸟种 68.7%、类型 74.3%；声景真值切片在训练类别范围内，两者同时正确 34.3%。警报等少样本类别仍弱。优先使用清晰单鸟短片段；不支持 fight，也不翻译具体想法。",
+  "species_count": 34,
+  "type_count": 7,
+  "test": {
+    "count": 614,
+    "species_accuracy": 0.6872964169381107,
+    "type_accuracy": 0.742671009771987,
+    "joint_accuracy": 0.5553745928338762
+  },
+  "external_evaluated_events": 1942,
+  "meaning_translation_validated": false
+}

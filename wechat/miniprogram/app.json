@@ -1,0 +1,26 @@
+{
+  "pages": ["pages/identify/index", "pages/pet/index", "pages/generate/index", "pages/annotate/index", "pages/review/index", "pages/china/index", "pages/connection/index", "pages/results/index"],
+  "window": {
+    "navigationBarBackgroundColor": "#f6f6ef",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "听见",
+    "backgroundColor": "#f6f6ef"
+  },
+  "tabBar": {
+    "color": "#697972",
+    "selectedColor": "#146958",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath":"pages/identify/index","text":"识别","iconPath":"icons/identify.png","selectedIconPath":"icons/identify-on.png"},
+      {"pagePath":"pages/pet/index","text":"互动","iconPath":"icons/pet.png","selectedIconPath":"icons/pet-on.png"},
+      {"pagePath":"pages/generate/index","text":"生成","iconPath":"icons/generate.png","selectedIconPath":"icons/generate-on.png"},
+      {"pagePath":"pages/annotate/index","text":"标注","iconPath":"icons/annotate.png","selectedIconPath":"icons/annotate-on.png"},
+      {"pagePath":"pages/review/index","text":"核听","iconPath":"icons/review.png","selectedIconPath":"icons/review-on.png"}
+    ]
+  },
+  "networkTimeout": {"request":30000,"uploadFile":120000,"downloadFile":120000},
+  "sitemapLocation": "sitemap.json",
+  "style":"v2",
+  "lazyCodeLoading":"requiredComponents"
+}

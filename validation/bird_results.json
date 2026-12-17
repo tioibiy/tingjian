@@ -1,0 +1,26 @@
+{
+  "index_sha256": "37e5948a4dd90f2e686d4eb7cc5967d2979fd200e549f2239bbc6c859c469ddb",
+  "train": 1693,
+  "results": {
+    "test": {
+      "count": 614,
+      "top1": 300,
+      "top3": 411
+    },
+    "validation": {
+      "count": 684,
+      "top1": 295,
+      "top3": 446
+    },
+    "example": {
+      "count": 1,
+      "top1": 1,
+      "top3": 1
+    }
+  },
+  "centroid_validation": {
+    "count": 684,
+    "top1": 162,
+    "top3": 282
+  }
+}

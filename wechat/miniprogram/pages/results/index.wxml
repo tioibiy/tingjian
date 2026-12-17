@@ -1,0 +1,67 @@
+<view class="page records">
+  <view class="hero">
+    <view class="eyebrow">听见 · {{date}}</view>
+    <view class="title">实验记录</view>
+    <view class="subtitle">按任务查看结果和评测方式。数据随小程序保存，离线可读。</view>
+  </view>
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:for-index="tabIndex" wx:key="*this" class="tab {{tabIndex === index ? 'current' : ''}}"
+          data-index="{{tabIndex}}" bindtap="choose">{{item}}</view>
+  </view>
+  <view class="card summary">
+    <view class="lead">{{panel.headline}}</view>
+    <view class="value">{{panel.score}}</view>
+    <view class="caption">{{panel.caption}}</view>
+    <view class="intro">{{panel.intro}}</view>
+  </view>
+  <view class="card">
+    <block wx:if="{{panel.bars}}">
+      <view class="heading">{{panel.chart}}</view>
+      <view class="legend">
+        <view><text class="key">●</text> {{panel.legend[0]}}</view>
+        <view><text class="key green">●</text> {{panel.legend[1]}}</view>
+      </view>
+      <view class="series" wx:for="{{panel.bars}}" wx:key="label">
+        <view class="metric">{{item.label}}</view>
+        <view class="series-row">
+          <view class="track"><view class="fill" style="width:{{item.oldWidth}}%"></view></view>
+          <view class="number">{{item.oldValue}}</view>
+        </view>
+        <view class="series-row">
+          <view class="track"><view class="fill newer" style="width:{{item.newWidth}}%"></view></view>
+          <view class="number green">{{item.newValue}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="heading">怎样理解这个结果</view>
+    <view class="explain">{{panel.foot}}</view>
+  </view>
+  <view wx:for="{{panel.tables}}" wx:key="heading" wx:for-item="table" class="card">
+    <view class="heading">{{table.heading}}</view>
+    <view class="grid header">
+      <view wx:for="{{table.headers}}" wx:key="*this" class="cell">{{item}}</view>
+    </view>
+    <view class="grid" wx:for="{{table.rows}}" wx:for-item="fields" wx:key="label">
+      <view class="cell">{{fields.label}}</view>
+      <view class="cell">{{fields.left}}</view>
+      <view class="cell last">{{fields.right}}</view>
+    </view>
+    <view class="hint">{{table.note}}</view>
+  </view>
+  <button class="btn" bindtap="launch">{{panel.action}} ›</button>
+  <view class="card archive">
+    <view bindtap="toggle" class="head-row">
+      <view class="heading">核对数据来源</view>
+      <view class="link">{{refs.length}} 份　{{expanded ? '收起' : '展开'}}</view>
+    </view>
+    <view class="hint">路径从项目根目录开始。长按可复制路径和文件的 SHA-256 校验值。</view>
+    <block wx:if="{{expanded}}">
+      <view wx:for="{{refs}}" wx:key="source" class="ref">
+        <view class="metric">{{item.label}}</view>
+        <text class="path" user-select>{{item.source}}</text>
+        <text class="digest" user-select>{{item.sha256}}</text>
+      </view>
+    </block>
+    <button class="btn secondary" bindtap="exportRecords">导出全部指标与来源索引</button>
+  </view>
+</view>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>听见 · 动物声音工作台</title>
+<style>/*__CSS__*/</style></head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#184c41"/><path d="M8 19v4m6-10v15m6-20v24m6-17v11m6-9v6" stroke="#d7ef9d" stroke-width="3.4" stroke-linecap="round"/></svg>听见</div>
+<span class="strap">动物声音工作台</span>
+<button class="link" id="methods">方法与来源</button>
+<button id="feedback" class="outline">试用反馈</button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>听一段，记下你的观察</h1><p>导入录音或试一段示例，声音留在你的设备上。</p></div>
+<div class="actions"><button class="outline" id="load"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导入音频</button>
+<input id="input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm" hidden>
+<button class="primary" id="record"><span class="dot"></span><span id="recordText">开始录音</span></button></div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="grid">
+<div class="left">
+<section class="player">
+<div class="line"><label for="example" class="muted">试听示例</label><select id="example" aria-label="试听示例"></select><span class="nums" id="len"></span></div>
+<h2 id="title">加载录音中</h2>
+<div id="wave" aria-label="在波形上拖动可选取区间，也可以在下方输入起止秒数"><canvas id="waveCanvas"></canvas><div id="cursor" hidden></div></div>
+<div id="ruler" class="nums"></div>
+<div class="controls"><button id="play"><svg viewBox="0 0 24 24"><path d="M6 3L20 12 6 21Z" fill="currentColor" stroke="none"/></svg><span>播放选段</span></button>
+<div class="bounds"><label>起点<input id="start" type="number" inputmode="decimal" step="any" min="0" value="0"></label><label>终点<input id="end" type="number" inputmode="decimal" step="any" min="0" value="0"></label><span>秒</span></div>
+<button id="all" class="link">全选</button></div>
+<div class="subtle">拖动波形选取 0.2 至 10 秒，也可输入起止时间。</div>
+</section>
+</div>
+<section id="results" class="card">
+<div class="heading"><h2>选段分析</h2><span class="badge" id="localState">本机计算</span></div>
+<div class="modes" role="group" aria-label="选择声音类型">
+<button data-mode="cat">猫</button><button data-mode="shiba">柴犬</button><button data-mode="husky">哈士奇</button><button data-mode="bird">鸟鸣</button></div>
+<div id="scores" aria-live="polite"></div>
+<aside id="comparison" hidden><div id="refName"></div><p id="context"></p><p id="difference"></p><button class="link" id="useSource">将现场信息填入标注</button></aside>
+<p id="interpret"></p>
+<button class="primary" id="analyze">分析当前选段</button>
+</section>
+<section class="card notes">
+<div class="heading"><h2>观察记录 <span id="count" class="nums">0</span></h2><button id="undo" class="link" disabled>撤销</button><button id="redo" class="link" disabled>重做</button></div>
+<form id="mark"><input type="text" id="label" maxlength="90" required placeholder="写下现场观察，如 开饭前有两声短叫" aria-label="观察内容"><button class="outline" id="add">添加标注</button></form>
+<div id="lanes"></div><div id="rows"></div>
+<div class="export"><select id="format" aria-label="导出格式"><option value="json">分析与标注 · JSON</option><option value="txt">Audacity 标签 · TXT</option><option value="csv">标注表格 · CSV</option></select>
+<button id="download" class="primary">导出</button></div>
+<p id="saveHint">更换录音前请导出观察记录。导出文件仅含选段数据和文字。</p>
+</section>
+</div>
+<footer><span>听见  /  2026.12.17</span><span>录音保留在当前页面，关闭后释放。</span></footer>
+</main>
+<dialog id="about"><div class="heading"><h2>方法与来源</h2><button class="link close">关闭</button></div>
+<h3>先选动物，再看结果</h3><p>猫模型比较三种采集情境。犬模型按指定犬种估计人听到的激动程度和正负感受。分数表示各候选在模型中的相对权重。标记为建议复核时，建议换一段声音再听。实际情境请根据现场观察记录。</p>
+<p>每帧提取梅尔频率倒谱系数和频谱统计量，汇总成 83 个特征交给线性分类器。猫叫模型按主人分组交叉验证了 439 段录音，准确率约 48%，多数类基线约 50%。犬声示例来自训练集，供功能试用。</p>
+<h3>鸟鸣按声音相似度排序</h3><p>浏览器比较选段与参考录音的频谱特征，展示三个相似鸟种。参考库覆盖 34 种鸟。库外声音也会得到近邻，分数表示相似程度。在 614 段历史测试录音中，首位命中 300 段，前三位命中 411 段。推荐使用采样率 16 kHz 以上的录音。</p>
+<h3>录音和标注</h3><p>浏览器解码后混合为单声道。文件上限 12 MB，最长 60 秒，麦克风录音最长 30 秒。重叠片段用两个最小堆分轨，结束时刻等于下一段起点时可复用该轨。导出 JSON 会保留添加标注时的模型结果，TXT 可导入 Audacity。</p>
+<h3>示例与许可</h3><p>犬声片段沿用原录音的 CC BY-NC-SA 4.0 许可。鸟声标注来自 <a href="https://zenodo.org/records/21821133" target="_blank" rel="noopener noreferrer">CEB v1.1</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。下列链接会打开来源页面。</p><div id="sources"></div>
+</dialog>
+<dialog id="survey"><div class="heading"><h2>试用反馈</h2><button class="link close">关闭</button></div>
+<p>这份记录供课程小组改进功能。下载后请私下交给邀请你试用的同学。请省略姓名和联系方式。</p>
+<form id="surveyForm">
+<label>你的使用场景<select name="role" required><option value="">请选择</option><option value="pet">照顾宠物</option><option value="bird">观察鸟类</option><option value="study">学习或研究</option><option value="other">其他</option></select></label>
+<label>这次主要尝试的任务<select name="task" required><option value="">请选择</option><option value="pet">分析猫狗叫声</option><option value="bird">检索相似鸟鸣</option><option value="label">回听与标注</option><option value="export">导出记录</option><option value="access">打开和使用页面</option></select></label>
+<label>完成情况<select name="outcome" required><option value="">请选择</option><option value="done">顺利完成</option><option value="difficult">有困难，最终完成</option><option value="blocked">中途受阻</option></select></label>
+<label>哪一步最有帮助，或哪一步让你停了下来？<textarea name="comment" rows="4" maxlength="500" required></textarea></label>
+<label class="consent"><input name="consent" type="checkbox" required>我同意小组将这份文字反馈用于课程改进和匿名汇报。</label>
+<button class="primary">下载反馈文件</button><p role="status" id="receipt"></p>
+</form></dialog>
+<script>/*__BUNDLE__*/</script></body></html>

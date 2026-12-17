@@ -1,0 +1,16 @@
+{
+  "schema_version": "affect-augmentation-analysis-v3",
+  "frozen_before_supervised_training": true,
+  "primary": "Choose among all 21 fixed LR feature/augmentation/boundary groups using clean inner-OOF or official validation scores only, per cat outer fold and dog task.",
+  "reference_pipeline": "clean_selected: choose only among egemaps88__clean, panns_mean__clean, beats_mean__clean using the identical clean selection rank and original protocol order; no additional fit.",
+  "controlled_pairs": "For each feature, gain/noise/silence/combined versus its clean baseline (12). For PANNs/BEATs, center_uniform/right_coverage/center_coverage versus clean baseline (6). For each of those two features center_coverage versus right_coverage and center_uniform (4). Total 22 per task, report all.",
+  "primary_pipeline_comparison": "all-21 validation-selected pipeline minus clean_selected; derives selection using validation records only.",
+  "metrics": ["accuracy", "macro_f1", "log_loss", "ece", "prediction_flip_rate", "mean_total_variation", "correct_to_wrong_rate", "wrong_to_correct_rate"],
+  "bootstrap": {"repetitions": 2000, "seed": 20261023, "confidence": 0.95, "cat": "resample 11 owner components with replacement; equal owner mass within each draw", "dog": "resample original test recording IDs; no known identity grouping", "paired": true},
+  "multiplicity": "Exploratory fixed-prediction paired intervals; no multiplicity correction and no fitting/selection uncertainty. No single favorable interval may be promoted as independent confirmation.",
+  "short_duration_strata_seconds": [[0.0, 0.175], [0.175, 0.32], [0.32, 0.64], [0.64, null]],
+  "strata_assignment": "Always use original recording duration before any gain/noise/silence or internal padding. Report empty strata explicitly; never remove missing classes from three-class macro F1 definition.",
+  "stability_interpretation": "Always show clean and perturbed accuracy/F1 together with flip/TV and correct-to-wrong transitions. Low flip alone is not evidence of correct predictions.",
+  "scope": "Previously inspected CatMeows/EmotionalCanines held-out recordings used as development comparisons; the six new digital perturbations do not create independent recordings. Do not pool dog breeds or two labels of the same recording as independent data.",
+  "feature_replay_contract": "All 635 clean held-out sources are re-extracted. Feature comparison requires same NaN mask and atol=1e-5,rtol=1e-6; all 21 models require probability absolute error<=2e-5 and identical argmax before stress flips are interpreted. Preserve all discrepancies."
+}

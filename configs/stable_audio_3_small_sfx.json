@@ -1,0 +1,8 @@
+{
+  "backend": "stable-audio-3",
+  "model_id": "small-sfx",
+  "revision": "resolved-by-upstream",
+  "num_inference_steps": 8,
+  "guidance_scale": 1.0,
+  "negative_prompt": ""
+}

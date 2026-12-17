@@ -1,0 +1,357 @@
+{
+  "schema_version": "animal-affect-augmentation-design-v3",
+  "cpu_only": true,
+  "model_specs": [
+    {
+      "model_id": "egemaps88__clean",
+      "feature": "egemaps88",
+      "augmentation": "clean",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "egemaps88__gain",
+      "feature": "egemaps88",
+      "augmentation": "gain",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "egemaps88__noise",
+      "feature": "egemaps88",
+      "augmentation": "noise",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "noise"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "egemaps88__silence",
+      "feature": "egemaps88",
+      "augmentation": "silence",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "egemaps88__combined",
+      "feature": "egemaps88",
+      "augmentation": "combined",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain",
+        "noise",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__clean",
+      "feature": "panns_mean",
+      "augmentation": "clean",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__gain",
+      "feature": "panns_mean",
+      "augmentation": "gain",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__noise",
+      "feature": "panns_mean",
+      "augmentation": "noise",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "noise"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__silence",
+      "feature": "panns_mean",
+      "augmentation": "silence",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__combined",
+      "feature": "panns_mean",
+      "augmentation": "combined",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain",
+        "noise",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "beats_mean__clean",
+      "feature": "beats_mean",
+      "augmentation": "clean",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "beats_mean__gain",
+      "feature": "beats_mean",
+      "augmentation": "gain",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "beats_mean__noise",
+      "feature": "beats_mean",
+      "augmentation": "noise",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "noise"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "beats_mean__silence",
+      "feature": "beats_mean",
+      "augmentation": "silence",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "beats_mean__combined",
+      "feature": "beats_mean",
+      "augmentation": "combined",
+      "processor": "right_uniform",
+      "training_conditions": [
+        "clean",
+        "gain",
+        "noise",
+        "silence"
+      ],
+      "clean_condition": "clean",
+      "stage": "augmentation"
+    },
+    {
+      "model_id": "panns_mean__center_uniform",
+      "feature": "panns_mean",
+      "augmentation": "clean",
+      "processor": "center_uniform",
+      "training_conditions": [
+        "center_uniform"
+      ],
+      "clean_condition": "center_uniform",
+      "stage": "boundary"
+    },
+    {
+      "model_id": "panns_mean__right_coverage",
+      "feature": "panns_mean",
+      "augmentation": "clean",
+      "processor": "right_coverage",
+      "training_conditions": [
+        "right_coverage"
+      ],
+      "clean_condition": "right_coverage",
+      "stage": "boundary"
+    },
+    {
+      "model_id": "panns_mean__center_coverage",
+      "feature": "panns_mean",
+      "augmentation": "clean",
+      "processor": "center_coverage",
+      "training_conditions": [
+        "center_coverage"
+      ],
+      "clean_condition": "center_coverage",
+      "stage": "boundary"
+    },
+    {
+      "model_id": "beats_mean__center_uniform",
+      "feature": "beats_mean",
+      "augmentation": "clean",
+      "processor": "center_uniform",
+      "training_conditions": [
+        "center_uniform"
+      ],
+      "clean_condition": "center_uniform",
+      "stage": "boundary"
+    },
+    {
+      "model_id": "beats_mean__right_coverage",
+      "feature": "beats_mean",
+      "augmentation": "clean",
+      "processor": "right_coverage",
+      "training_conditions": [
+        "right_coverage"
+      ],
+      "clean_condition": "right_coverage",
+      "stage": "boundary"
+    },
+    {
+      "model_id": "beats_mean__center_coverage",
+      "feature": "beats_mean",
+      "augmentation": "clean",
+      "processor": "center_coverage",
+      "training_conditions": [
+        "center_coverage"
+      ],
+      "clean_condition": "center_coverage",
+      "stage": "boundary"
+    }
+  ],
+  "grid": [
+    {
+      "C": 0.01,
+      "class_weight": null,
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    },
+    {
+      "C": 0.01,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    },
+    {
+      "C": 0.1,
+      "class_weight": null,
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    },
+    {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    },
+    {
+      "C": 1.0,
+      "class_weight": null,
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    },
+    {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06
+    }
+  ],
+  "seed": 20261016,
+  "source_weighting": "Each original recording has unit base mass; its K_i copies have weight 1/K_i. Balanced loss factors use original-source class counts N/(3*n_c). No owner weights in training.",
+  "preprocessing": "Current training rows only; source-equal weighted median over nonmissing values, midpoint at exactly half mass, all-missing=0; then impute and source-equal weighted mean/population std. No class-balanced preprocessing.",
+  "source_group_boundary": "Split original sources first. Every augmented copy follows its original source. Preserve V1 Cat outer/inner owner-disjoint folds and Dog official source splits exactly.",
+  "combined_training": "A set of four independently represented copies: clean, gain, noise, silence. It is not a sequential composition.",
+  "candidate_selection": "Clean inner-OOF macro-F1 (Cat owner-equal) or clean official-validation macro-F1 (Dog clip-equal); ties to 1e-12 by lower uncalibrated log loss then finite grid order.",
+  "calibration": "One scalar T in [0.1,10], fit only on selected candidate's clean inner-OOF/official-validation logits. Compare bounded optimizer candidate plus exact T=1,0.1,10 by actual weighted clean NLL, deterministic candidate order for exact ties; retain every candidate. No augmented/stress validation labels.",
+  "primary_selection": "After all 21 groups complete, choose separately per outer fold/task by clean calibrated selection macro-F1, log loss, then protocol order. Freeze all 189 decisions before any held-out prediction.",
+  "test_gate": "Training computes no Cat outer or Dog official-test logits. Main and stress evaluation require immutable global selection freeze. Stress is never used to tune or choose any model.",
+  "main_cache_files": 36,
+  "stress_cache_files": 108,
+  "final_model_decisions": 189,
+  "expected_fit_calls": 2583,
+  "stress_conditions": [
+    "gain_low",
+    "gain_high",
+    "noise20",
+    "noise30",
+    "silence",
+    "composite"
+  ],
+  "evaluation_metrics": [
+    "macro_f1",
+    "balanced_accuracy",
+    "accuracy",
+    "log_loss",
+    "brier_score",
+    "ece"
+  ],
+  "stability_metrics": [
+    "prediction_flip_rate",
+    "mean_total_variation",
+    "mean_absolute_confidence_change",
+    "accuracy_change",
+    "correct_to_wrong_rate",
+    "wrong_to_correct_rate",
+    "macro_f1_change"
+  ],
+  "bootstrap": {
+    "repetitions": 2000,
+    "seed": 20261023,
+    "confidence": 0.95,
+    "cat": "paired original owner-component resampling; owner-equal primary, clip-weighted secondary",
+    "dog": "paired original test-recording resampling; no released dog/video identity groups",
+    "limits": "Fixed-prediction intervals omit fitting and experiment-selection uncertainty; all reused V1/V2 test outcomes are development comparisons."
+  },
+  "encoder_finetuning": false,
+  "training_augmentation_seed_namespace": "affect-v3-train-20261016",
+  "stress_waveforms": "New fixed stress transformations, disjoint from training perturbation draws; clean uses the original main-cache features.",
+  "cache_schema": {
+    "npz_keys": [
+      "sample_ids",
+      "values"
+    ],
+    "metadata_suffix": ".metadata.json",
+    "index_entries": "artifacts list containing relative_path, artifact_sha256, metadata_path, metadata_sha256",
+    "labels": "Read only from immutable authoritative source manifests, never from cache metadata."
+  }
+}

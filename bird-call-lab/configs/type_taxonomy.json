@@ -1,0 +1,41 @@
+{
+  "version": "2026-10-20",
+  "scope": "Match species-specific observed vocalization annotations, not translate thoughts or sentences.",
+  "sources": ["https://xeno-canto.org/explore/api", "https://xeno-canto.org/help/search", "https://zenodo.org/records/21821133"],
+  "levels": {
+    "species": "scientific binomial; preserve dataset taxonomy and original taxonomy separately",
+    "sound_type": "explicit song/call/function/context annotation; multi-label when source says so",
+    "behavioral_interpretation": "qualified explanation linked to species and evidence, not an additional automatically inferred training label"
+  },
+  "display_zh": {
+    "song": "鸣唱（常见于领地宣示或求偶）",
+    "call": "一般叫声（未细分类）",
+    "contact call": "联系叫声",
+    "flight call": "飞行叫声",
+    "begging call": "乞食叫声",
+    "alarm call": "警戒叫声",
+    "ground alarm call": "地面威胁警戒叫声",
+    "air alarm call": "空中威胁警戒叫声",
+    "excitement call": "兴奋叫声",
+    "interaction call": "互动叫声",
+    "attack call": "攻击相关叫声",
+    "fight": "争斗（来源自由标签，需独立核实）",
+    "drumming": "啄击鼓鸣",
+    "secondary song": "次要鸣唱",
+    "subsong": "低声或未充分发展的鸣唱",
+    "pecking": "啄击声",
+    "call in hand": "被人持握时的叫声",
+    "whistle": "哨音（功能未细分）"
+  },
+  "rules": [
+    "fight and flight call are different labels; never autocorrect between them",
+    "Missing specialized labels are unknown, not negatives",
+    "Do not infer alarm from generic call, aggression from fight/sound structure, or courtship from every song",
+    "Keep raw strings and unsupported labels for review",
+    "Missing and something in CEB are unspecified, not a learnable behavior",
+    "Report support by independent parent recordings and recordists, not crop count alone"
+  ],
+  "pilot_cell_thresholds_before_audio_qc": {"events": 20, "parent_recordings": 10, "recordists": 5},
+  "suggested_minimum_test_support_for_cell_accuracy": {"recordings": 10, "recordists": 3},
+  "threshold_note": "Engineering eligibility criteria, not a guarantee of sufficient statistical power. Recompute support after crop QC and group splitting."
+}

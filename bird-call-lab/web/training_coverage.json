@@ -1,0 +1,147 @@
+{
+  "Fringilla coelebs": {
+    "song": 55,
+    "contact call": 57,
+    "flight call": 11
+  },
+  "Turdus viscivorus": {
+    "song": 19,
+    "flight call": 21
+  },
+  "Emberiza citrinella": {
+    "song": 19,
+    "contact call": 10
+  },
+  "Sylvia atricapilla": {
+    "song": 39,
+    "contact call": 9
+  },
+  "Phylloscopus collybita": {
+    "song": 39,
+    "contact call": 30
+  },
+  "Fringilla montifringilla": {
+    "song": 19,
+    "flight call": 6,
+    "contact call": 18
+  },
+  "Chloris chloris": {
+    "flight call": 28,
+    "song": 34
+  },
+  "Parus major": {
+    "contact call": 89,
+    "song": 59
+  },
+  "Prunella modularis": {
+    "flight call": 19,
+    "song": 23
+  },
+  "Loxia curvirostra": {
+    "excitement call": 14,
+    "flight call": 18,
+    "song": 12
+  },
+  "Poecile palustris": {
+    "contact call": 21,
+    "song": 28
+  },
+  "Picus canus": {
+    "drumming": 8,
+    "song": 3
+  },
+  "Troglodytes troglodytes": {
+    "song": 35,
+    "contact call": 22
+  },
+  "Dendrocopos major": {
+    "drumming": 12,
+    "contact call": 2
+  },
+  "Spinus spinus": {
+    "flight call": 37,
+    "song": 15,
+    "contact call": 28
+  },
+  "Sitta europaea": {
+    "contact call": 14,
+    "song": 18
+  },
+  "Garrulus glandarius": {
+    "call": 27,
+    "contact call": 15
+  },
+  "Regulus regulus": {
+    "song": 12,
+    "contact call": 15
+  },
+  "Anthus trivialis": {
+    "song": 13,
+    "flight call": 8
+  },
+  "Turdus iliacus": {
+    "song": 8,
+    "contact call": 9,
+    "flight call": 22
+  },
+  "Turdus merula": {
+    "alarm call": 18,
+    "song": 39,
+    "flight call": 11,
+    "contact call": 3
+  },
+  "Poecile montanus": {
+    "song": 16,
+    "contact call": 16
+  },
+  "Turdus philomelos": {
+    "flight call": 4,
+    "song": 30
+  },
+  "Corvus corax": {
+    "contact call": 28,
+    "flight call": 33
+  },
+  "Cyanistes caeruleus": {
+    "song": 39,
+    "contact call": 50
+  },
+  "Erithacus rubecula": {
+    "song": 64,
+    "contact call": 24,
+    "flight call": 2
+  },
+  "Regulus ignicapilla": {
+    "song": 14,
+    "contact call": 5
+  },
+  "Periparus ater": {
+    "song": 39,
+    "contact call": 19,
+    "interaction call": 6
+  },
+  "Carduelis carduelis": {
+    "song": 10,
+    "flight call": 44
+  },
+  "Turdus pilaris": {
+    "contact call": 7,
+    "flight call": 20
+  },
+  "Sturnus vulgaris": {
+    "song": 15,
+    "contact call": 6
+  },
+  "Certhia brachydactyla": {
+    "song": 11,
+    "contact call": 13
+  },
+  "Certhia familiaris": {
+    "contact call": 18,
+    "song": 12
+  },
+  "Coccothraustes coccothraustes": {
+    "flight call": 44,
+    "contact call": 14
+  }
+}

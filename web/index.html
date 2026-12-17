@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="本地多动物声音生成、混合音频分段标注与独立评测工作台">
+  <title>动物声音实验室 · Animal Voice Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="动物声音实验室首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 18v4m7-12v20m7-25v30m7-25v20m7-12v4"/></svg>
+      <span>动物声音实验室<small>ANIMAL VOICE LAB</small></span>
+    </a>
+    <span class="local-label"><span class="status-dot"></span>本地工作台</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">鸟类 · 哺乳动物 · 两栖动物 · 昆虫</p><h1 id="page-title">让声音，有一个起点。</h1><p class="intro-copy">生成一段动物声音，或为录音里的每个声段留下标记。</p></div>
+      <div class="session-stats" aria-label="任务统计"><div><strong id="completed-count">0</strong><span id="completed-count-label">当前列表音频</span></div><div><strong id="active-count">0</strong><span>进行中</span></div></div>
+    </section>
+    <div id="global-error" class="error-banner" role="alert" hidden></div>
+    <nav class="workspace-tabs" role="tablist" aria-label="选择工作方式"><button id="generation-tab" role="tab" aria-selected="true" aria-controls="generation-panel" type="button">生成声音<span>CREATE</span></button><button id="annotation-tab" role="tab" aria-selected="false" aria-controls="annotation-panel" tabindex="-1" type="button">混合音频标注<span>ANNOTATE</span></button></nav>
+    <div id="generation-panel" role="tabpanel" aria-labelledby="generation-tab">
+    <section class="workbench" aria-label="声音生成工作台">
+      <form id="generation-form" class="panel compose-panel">
+        <div class="section-top"><h2>设定声音</h2><span class="step-label">01 / CREATE</span></div>
+        <label for="animal">动物声音</label>
+        <select id="animal" name="label" required><option value="">正在读取可用类别…</option></select>
+        <p class="field-note">这是声音任务标签，不代表精确物种鉴定。</p>
+        <fieldset><legend>发声方式</legend><div id="scenario-options" class="scenario-options"></div></fieldset>
+        <div class="two-columns">
+          <div><label for="duration">时长 <span class="unit">秒</span></label><input id="duration" name="duration_seconds" type="number" min="1" max="10" step="1" value="5" required></div>
+          <div><label for="seed">随机种子</label><div class="seed-input"><input id="seed" name="seed" type="number" min="0" max="4294967295" step="1" value="17" required><button id="new-seed" class="icon-button" type="button" aria-label="换一个随机种子" title="换一个随机种子">↻</button></div></div>
+        </div>
+        <div id="duration-presets" class="duration-presets" role="group" aria-label="快捷时长"></div><p id="duration-note" class="field-note">正在读取当前服务支持的时长…</p>
+        <label for="description">补充描述 <span class="optional">选填</span></label>
+        <textarea id="description" name="description" maxlength="400" rows="3" placeholder="例如：清晨，短促清脆，背景安静"></textarea>
+        <div class="description-foot"><span>描述会直接传给模型；控制效果需要听辨。</span><span id="description-count">0 / 400</span></div>
+        <button id="generate-button" class="primary-button" type="submit" disabled><span>开始生成</span><span aria-hidden="true">↗</span></button>
+        <div class="model-status"><span id="executor-dot" class="status-dot pending"></span><span id="executor-label">正在连接本地服务…</span></div>
+        <p id="executor-note" class="field-note">任务按顺序执行，避免重复占用模型和显卡。</p>
+      </form>
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div class="section-top"><h2 id="result-heading">声音与结果</h2><span id="job-state" class="badge neutral">等待任务</span></div>
+        <div class="sound-stage" id="sound-stage">
+          <div class="stage-label"><span id="result-label">尚无选中任务</span><span id="result-duration">—</span></div>
+          <div id="wave-empty" class="wave-empty"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M14 28v4m13-12v20m13-24v28m13-36v44m13-29v14m13-22v30m13-20v10m13-7v4"/></svg><strong id="empty-heading">生成后，声音会出现在这里</strong><p id="empty-description">不会自动播放。每条结果都保留参数和真实运行记录。</p></div>
+          <canvas id="waveform" height="130" aria-label="实际音频的波形" hidden></canvas>
+          <audio id="audio-player" controls preload="metadata" hidden aria-label="试听生成音频"></audio>
+          <div id="task-progress" class="task-progress" hidden><div class="progress-track"><div id="progress-fill" class="indeterminate"></div></div><p id="progress-message" aria-live="polite"></p></div>
+          <p id="result-message" class="result-message" aria-live="polite">选择动物与发声方式，创建第一条声音。</p>
+        </div>
+        <div class="result-actions"><a id="download-audio" class="secondary-button" hidden>下载 WAV <span aria-hidden="true">↓</span></a><a id="download-record" class="text-link" hidden>参数与记录 ↗</a><button id="retry-job" class="text-button" type="button" hidden>以当前模型设置再生成</button><button id="cancel-job" class="text-button danger" type="button" hidden>取消任务</button></div>
+        <section class="measurements" aria-labelledby="metrics-heading"><div class="section-top"><h3 id="metrics-heading">客观文件检查</h3><span id="evaluation-status" class="small-caption">等待真实结果</span></div><dl class="metric-grid"><div><dt>实际时长</dt><dd id="metric-duration">—</dd></div><div><dt>采样率 / 声道</dt><dd id="metric-format">—</dd></div><div><dt>峰值幅度</dt><dd id="metric-peak">—</dd></div><div><dt>静音窗口占比</dt><dd id="metric-silence">—</dd></div><div><dt>近满幅样本占比</dt><dd id="metric-clipping">—</dd></div><div><dt>生成用时</dt><dd id="metric-time">—</dd></div></dl><p id="quality-flags" class="quality-note">这些指标描述音频文件，不证明动物类别正确或听感自然。</p></section>
+        <details class="run-details"><summary>查看生成条件</summary><dl class="generation-details"><div><dt>随机种子</dt><dd id="detail-seed">—</dd></div><div><dt>模型</dt><dd id="detail-model">—</dd></div><div><dt>实验方案</dt><dd id="detail-experiment">—</dd></div><div><dt>生成步数 / 引导强度</dt><dd id="detail-sampling">—</dd></div></dl><p class="small-caption">实际模型输入</p><p id="detail-prompt" class="prompt-text">创建任务后显示。</p></details>
+      </section>
+    </section>
+    <section class="panel history-panel" aria-labelledby="history-heading"><div class="section-top"><div><p class="eyebrow">EXPERIMENT LOG</p><h2 id="history-heading">最近任务</h2></div><button id="refresh-history" class="text-button" type="button">刷新记录 ↻</button></div><form id="history-filters" class="history-filters"><div><label for="history-animal-filter">动物声音</label><select id="history-animal-filter"><option value="">全部动物</option></select></div><div><label for="history-model-filter">模型与实验方案</label><select id="history-model-filter"><option value="">全部方案</option></select></div><div><label for="history-seed-filter">随机种子</label><input id="history-seed-filter" type="number" min="0" max="4294967295" step="1" placeholder="全部种子"></div><button class="secondary-button" type="submit">筛选</button><button id="history-clear-filters" class="text-button" type="button">重置</button></form><p id="history-scope" class="field-note">正在读取任务记录…</p><div id="history-empty" class="history-empty"><span aria-hidden="true">○</span><div><strong id="history-empty-heading">还没有真实运行记录</strong><p id="history-empty-description">完成第一条生成后，可以在这里试听、下载或比较不同随机种子的结果。</p></div></div><div class="table-wrap" id="history-table-wrap" hidden><table><thead><tr><th>动物与发声方式</th><th>模型 / 方案</th><th>状态</th><th>时长</th><th>种子</th><th>创建时间</th><th>来源</th></tr></thead><tbody id="history-body"></tbody></table></div></section>
+    </div>
+    <div id="annotation-panel" role="tabpanel" aria-labelledby="annotation-tab" hidden>
+      <div class="workbench annotation-workbench">
+        <section class="panel compose-panel" aria-labelledby="upload-heading">
+          <div class="section-top"><h2 id="upload-heading">放入一段录音</h2><span class="step-label">01 / LISTEN</span></div>
+          <form id="annotation-upload-form"><label class="upload-zone" for="annotation-file"><span class="upload-symbol" aria-hidden="true">↥</span><strong>选择本地音频</strong><span>动物声、环境声可以同时出现</span><input id="annotation-file" type="file" accept=".wav" required></label><p id="annotation-format-note" class="field-note">正在读取支持格式与上传范围…</p><button id="annotation-upload-button" class="primary-button" type="submit" disabled><span>上传并准备标注</span><span aria-hidden="true">↗</span></button></form>
+          <p id="annotation-location-note" class="field-note privacy-note">音频在当前工作台处理，不会发送给第三方音频服务。</p>
+          <div class="annotation-explainer"><h3>先听，再确认</h3><p>自动标签只是待核对的初稿。可调整起止时间、改名或补充遗漏；不同声音可以重叠。</p><p>这里标记可听见的声音事件，不推断动物的情绪或意图。</p></div>
+          <label for="annotation-history">已上传的音频</label><select id="annotation-history"><option value="">还没有上传记录</option></select><p id="annotation-history-scope" class="field-note"></p>
+        </section>
+        <section class="panel result-panel" aria-labelledby="annotation-heading">
+          <div class="section-top"><h2 id="annotation-heading">试听与分段</h2><span id="annotation-state" class="badge neutral">等待音频</span></div>
+          <div class="sound-stage annotation-sound-stage"><div class="stage-label"><span id="annotation-filename">尚未选择音频</span><span id="annotation-format">—</span></div><div id="annotation-placeholder" class="annotation-placeholder"><strong>听见一处，就标记一处。</strong><p>上传完成后，可以沿时间轴试听并添加声段。</p></div><audio id="annotation-audio" controls preload="metadata" hidden aria-label="试听上传音频"></audio><div id="annotation-progress" class="task-progress" hidden><div class="progress-track"><div id="annotation-progress-fill" class="indeterminate"></div></div></div><p id="annotation-message" class="result-message" aria-live="polite">支持标记同时出现的动物声音与环境声音。</p></div>
+          <div class="result-actions"><button id="annotation-cancel" class="text-button danger" type="button" hidden>取消分析</button><span id="annotation-mode" class="small-caption"></span></div>
+          <div id="annotation-editor" hidden>
+            <div class="playback-time"><span id="annotation-current-time">0:00.00</span><input id="annotation-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="音频播放位置"><span id="annotation-total-time">0:00.00</span></div>
+            <div class="timeline-heading"><h3>声音时间轴</h3><span class="small-caption">点击声段定位；同类声音也可重叠</span></div><div id="annotation-timeline" class="annotation-timeline" aria-label="可重叠声音事件时间轴"></div><p id="annotation-no-events" class="field-note">尚无标签。可以从当前播放位置添加第一个声段。</p>
+            <div class="annotation-toolbar"><button id="annotation-new-event" class="secondary-button" type="button">＋ 添加声段</button><button id="annotation-save" class="secondary-button" type="button" disabled>保存标签</button><button id="annotation-reload" class="text-button" type="button">重新载入已保存标签</button><span id="annotation-save-state" class="small-caption" aria-live="polite">尚未修改</span></div>
+            <form id="event-form" class="event-form" hidden><div class="section-top"><h3 id="event-form-heading">编辑声段</h3><button id="event-close" class="text-button" type="button">收起</button></div><div class="event-fields"><div><label for="event-start">开始 / 秒</label><input id="event-start" type="number" min="0" step="0.01" required><button id="event-mark-start" class="text-button" type="button">取当前播放位置</button></div><div><label for="event-end">结束 / 秒</label><input id="event-end" type="number" min="0" step="0.01" required><button id="event-mark-end" class="text-button" type="button">取当前播放位置</button></div><div><label for="event-category">声音类别</label><select id="event-category"><option value="animal">动物</option><option value="environment">环境</option><option value="human">人声</option><option value="music">音乐</option><option value="unknown">未知声音</option><option value="silence">静音</option></select></div><div><label for="event-label">标签名称</label><input id="event-label" maxlength="100" list="event-label-suggestions" placeholder="例如：鸟鸣、风声" required><datalist id="event-label-suggestions"><option value="鸟鸣"><option value="狗叫"><option value="猫叫"><option value="风声"><option value="雨声"><option value="流水"><option value="交通声"><option value="人声"><option value="未知声音"></datalist></div></div><div class="event-form-actions"><button class="secondary-button" type="submit">应用到时间表</button><button id="event-play" class="text-button" type="button">试听这一段</button><button id="event-delete" class="text-button danger" type="button">删除声段</button></div><p id="event-score-note" class="field-note"></p></form>
+            <div class="table-wrap annotation-event-table"><table><thead><tr><th>声段 / 标签</th><th>开始</th><th>结束</th><th>类别</th><th>来源</th><th>模型分数</th></tr></thead><tbody id="annotation-events-body"></tbody></table></div>
+            <div class="annotation-export"><span id="annotation-export-note" class="small-caption">导出保存后的标签与时间范围</span><a id="annotation-download-json" class="text-link">下载 JSON ↓</a><a id="annotation-download-csv" class="text-link">下载 CSV ↓</a></div>
+          </div>
+          <details id="annotation-details" class="run-details" hidden><summary>查看分析方式与适用范围</summary><p id="annotation-method" class="prompt-text"></p><ul id="annotation-limitations"></ul></details>
+        </section>
+      </div>
+    </div>
+    <footer><p>所有结果来自实际任务。失败记录也会保留。</p><p>独立听评与类别核验尚需在实验流程中完成。</p></footer>
+  </main>
+</body>
+</html>

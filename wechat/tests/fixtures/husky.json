@@ -1,0 +1,132 @@
+{
+  "id": "b5b91be7f6c8428c864874df83e66c73",
+  "kind": "recognize",
+  "title": "哈士奇评分 · 示例",
+  "status": "completed",
+  "message": "处理完成",
+  "created_at": "2026-12-13T12:21:08.006198+00:00",
+  "request": {
+    "animal": "dog",
+    "breed": "husky",
+    "model": "original"
+  },
+  "audio_info": {
+    "duration_seconds": 2.624,
+    "sample_rate": 16000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.10591785886825204,
+    "sha256": "41d07abc9e310ac63d5abb8c548af41ca0493463061aa9f6bdb5a4228434f296",
+    "waveform": [
+      22,
+      38,
+      62,
+      89,
+      96,
+      86,
+      100,
+      74,
+      76,
+      74,
+      59,
+      50,
+      50,
+      48,
+      50,
+      62,
+      59,
+      53,
+      53,
+      60,
+      61,
+      49,
+      50,
+      50,
+      50,
+      53,
+      51,
+      43,
+      54,
+      54,
+      49,
+      46,
+      49,
+      60,
+      46,
+      39,
+      45,
+      40,
+      40,
+      32,
+      34,
+      43,
+      39,
+      32,
+      28,
+      23,
+      24,
+      25
+    ],
+    "source": {
+      "credit": "EmotionalCanines · Dang 等 · ACM MM 2025 · CC BY-NC-SA 4.0",
+      "recording": "https://github.com/tmdang1101/EmotionalCanines",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  },
+  "result": {
+    "summary": [
+      {
+        "title": "唤醒度",
+        "label": "中唤醒",
+        "low_confidence": true,
+        "scores": [
+          {
+            "label": "低唤醒",
+            "score": 0.31157355758074745
+          },
+          {
+            "label": "中唤醒",
+            "score": 0.36863159615421
+          },
+          {
+            "label": "高唤醒",
+            "score": 0.31979484626504256
+          }
+        ]
+      },
+      {
+        "title": "效价",
+        "label": "中性",
+        "low_confidence": true,
+        "scores": [
+          {
+            "label": "负效价",
+            "score": 0.28188892007782035
+          },
+          {
+            "label": "中性",
+            "score": 0.4332654130793811
+          },
+          {
+            "label": "正效价",
+            "score": 0.28484566684279855
+          }
+        ]
+      }
+    ],
+    "note": "唤醒度和效价反映标注者对指定犬种声音的感受。"
+  },
+  "finished_at": "2026-12-13T12:21:20.527602+00:00",
+  "record_url": "/demo/husky.json",
+  "audio_url": "/demo/husky.wav",
+  "audio_extension": "wav",
+  "offline": true,
+  "playback_info": {
+    "duration_seconds": 2.624,
+    "sample_rate": 16000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.10591785886825204,
+    "sha256": "41d07abc9e310ac63d5abb8c548af41ca0493463061aa9f6bdb5a4228434f296"
+  }
+}

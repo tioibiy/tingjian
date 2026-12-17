@@ -1,0 +1,54 @@
+.generator { color: #193f37; }
+.segments,.tools,.line,.inline,.presets,.entry-actions,.detail-header,.group-selector,.tr { display:flex; align-items:center; }
+.segments { padding:8rpx; background:#e5ede7; border-radius:24rpx; margin:0 0 26rpx; }
+.segment { text-align:center; padding:19rpx 6rpx; color:#52726a; font-size:27rpx; flex:1; border-radius:18rpx; }
+.segment.chosen { background:#fff; color:#135c4f; font-weight:600; box-shadow:0 3rpx 14rpx rgba(12,67,57,.07); }
+.slim .segment { font-size:25rpx; }
+.waiting { padding:38rpx; text-align:center; }
+.kind-grid,.stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14rpx; margin:22rpx 0; }
+.kind,.quick { text-align:center; color:#386458; background:#f1f6f2; border:2rpx solid #e0ebe3; border-radius:18rpx; font-size:27rpx; padding:23rpx 8rpx; flex:1; }
+.quick { padding:12rpx 8rpx; font-size:25rpx; }
+.picked { color:#fff; background:#146958; border-color:#146958; font-weight:600; }
+.line,.entry-actions,.detail-header { justify-content:space-between; gap:14rpx; }
+.line { font-size:27rpx; min-height:88rpx; padding:8rpx 0; border-bottom:1rpx solid #e9eee9; }
+.line:last-child { border-bottom:0; }
+.line picker { max-width:76%; min-width:48%; flex:1; }
+.selector { text-align:right; padding:14rpx 0; color:#146958; font-weight:500; word-break:break-all; line-height:1.5; }
+.chev { color:#72988f; margin-left:16rpx; font-size:34rpx; }
+.desc { border-bottom:0; }
+.prompt { min-height:144rpx; height:166rpx; width:100%; box-sizing:border-box; padding:20rpx; }
+.inline { gap:16rpx; }
+.small-input { width:130rpx; padding:16rpx 20rpx; height:42rpx; font-size:29rpx; border-radius:16rpx; background:#f3f7f4; text-align:right; color:#124e41; }
+.seed { width:220rpx; }
+.link { color:#146958; font-size:26rpx; font-weight:600; padding:14rpx 0; }
+.cancel { color:#b55332; }
+.centered { text-align:center; margin-top:22rpx; }
+.model-note { background:#f8f2e9; color:#795e3c; border-radius:16rpx; margin:22rpx 0; padding:18rpx 22rpx; font-size:24rpx; line-height:1.6; }
+.presets,.tools { gap:12rpx; margin:18rpx 0; }
+.tools button { flex:1; width:0; margin:0; padding-left:6rpx; padding-right:6rpx; font-size:25rpx; white-space:nowrap; }
+.reload { margin-top:20rpx; }
+.detail-header { margin:12rpx 4rpx 16rpx; font-weight:600; }
+.wave { height:134rpx; margin-top:20rpx; display:flex; align-items:center; gap:3rpx; background:#eaf4ef; padding:18rpx; border-radius:20rpx; }
+.bar { flex:1; background:#26816d; border-radius:5rpx; min-height:4rpx; }
+.sounding .bar { background:#bf6134; }
+.seek { display:flex; align-items:center; font-size:23rpx; color:#52726a; }
+.seek slider { flex:1; min-width:0; margin:20rpx 27rpx 20rpx 12rpx; }
+.stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12rpx; }
+.stat { border-radius:14rpx; background:#f3f7f4; padding:16rpx 12rpx; font-size:26rpx; line-height:1.6; text-align:center; }
+.stat .hint { margin:0; font-size:22rpx; }
+.meta,.prompt-text { display:block; color:#62766c; font-size:24rpx; line-height:1.6; word-break:break-all; margin-top:6rpx; }
+.prompt-text { word-break:normal; overflow-wrap:anywhere; margin:16rpx 0; color:#526d61; }
+.entry,.track { border-bottom:1rpx solid #e2ebe5; padding:25rpx 0; }
+.entry:last-child,.track:last-child { border:0; padding-bottom:4rpx; }
+.entry-title { font-size:29rpx; font-weight:600; line-height:1.5; }
+.entry-actions { margin-top:12rpx; }
+.entry-actions .quick { flex:none; min-width:110rpx; }
+.group-selector { gap:6rpx; border-radius:20rpx; background:#eff5f0; margin-top:24rpx; padding:20rpx 6rpx; text-align:center; }
+.group-selector picker { flex:1; }
+.group-step { flex:none; padding:12rpx 22rpx; font-size:44rpx; color:#146958; }
+.group-name { font-size:27rpx; font-weight:600; line-height:1.6; }
+.group-selector .hint { margin:8rpx 0 0; font-size:22rpx; }
+.loss { padding:18rpx 0; color:#146958; font-size:31rpx; font-weight:600; }
+.tr { padding:15rpx 0; font-size:25rpx; border-bottom:1rpx solid #e2ebe5; }
+.tr text { flex:1; text-align:center; }
+.tr text:first-child { flex:1.5; text-align:left; }

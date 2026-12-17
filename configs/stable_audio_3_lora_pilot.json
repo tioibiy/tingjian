@@ -1,0 +1,12 @@
+{
+  "backend": "stable-audio-3",
+  "model_id": "small-sfx-base",
+  "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+  "local_model_dir": "models/stable-audio-3-small-sfx-base",
+  "num_inference_steps": 50,
+  "guidance_scale": 7.0,
+  "negative_prompt": "",
+  "adapter_path": "runs/animal_lora_pilot_v1/animal_lora.safetensors",
+  "adapter_sha256": "2b1b2b490a1ad4d54c7d39fef7f38039473ceefde04c4ae8a9876f059d5c49f6",
+  "adapter_strength": 1.0
+}

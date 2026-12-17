@@ -1,0 +1,166 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">ANNOTATE</view>
+    <view class="title">混合音频标注</view>
+    <view class="subtitle">把录音中的每个声段标在时间轴上。同一时刻可以有多个声音。</view>
+  </view>
+
+  <view class="card">
+    <view class="split">
+      <view class="heading">选择录音</view>
+      <button class="link" disabled="{{!!busy || connecting}}" bindtap="settings">{{connecting ? '连接中…' : connected ? '刷新记录' : '连接工作台'}}</button>
+    </view>
+    <view class="hint" wx:if="{{current.local}}">内置 8 秒混合录音，标签由 PANNs 预先生成。编辑和导出可离线完成，修改保存在本机。</view>
+    <button wx:else class="btn secondary upload" bindtap="demo" disabled="{{!!busy}}">打开离线示例</button>
+    <block wx:if="{{connected}}">
+      <view class="hint">{{formats}} · 最长 {{maxMinutes}} 分钟 · 最大 {{maxMB}} MB</view>
+      <button class="btn upload" loading="{{busy === '上传录音'}}" disabled="{{!!busy}}" bindtap="choose">{{automatic ? '上传录音并自动分段' : '上传录音并手动标注'}}</button>
+      <picker wx:if="{{jobs.length}}" value="{{historyIndex}}" range="{{jobs}}" disabled="{{!!busy}}" bindchange="select">
+        <view class="history split">
+          <text>历史录音 · {{total}} 条</text>
+          <text class="link">切换录音  ›</text>
+        </view>
+      </picker>
+      <view wx:if="{{total > jobs.length}}" class="hint">展示最近 {{jobs.length}} 条</view>
+    </block>
+    <view class="hint" wx:elif="{{!connecting}}">连接电脑工作台后可上传自己的录音。</view>
+    <view class="hint" wx:if="{{busy}}">{{busy}}中…</view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+
+  <view class="card" id="player" wx:if="{{current}}">
+    <view class="split">
+      <view class="file-name">{{current.filename}}</view>
+      <view class="badge">{{current.local ? '离线示例' : ready ? (manual ? '手动标注' : '自动分段') : status}}</view>
+    </view>
+    <block wx:if="{{!ready}}">
+      <view class="{{current.error ? 'error' : 'hint'}}">{{current.error || current.message}}</view>
+      <progress wx:if="{{pending}}" percent="{{progress}}" activeColor="#146958" backgroundColor="#e1ece4" stroke-width="5" show-info />
+      <button wx:if="{{current.can_cancel}}" class="btn secondary" disabled="{{!!busy}}" bindtap="cancel">取消分析</button>
+      <button wx:if="{{pending && error}}" class="btn secondary" disabled="{{!!busy}}" bindtap="reload">重新查询</button>
+    </block>
+    <block wx:else>
+      <view class="hint">{{format}} · {{count}} 个声段</view>
+      <view class="transport">
+        <button class="play" bindtap="toggle">{{playing ? '暂停' : '播放'}}</button>
+        <view class="scrub">
+          <slider class="seek" min="0" max="{{durationMs}}" step="1" value="{{position}}" activeColor="#146958" backgroundColor="#cfdfd6" block-color="#146958" block-size="16" bindchanging="drag" bindchange="seek" />
+          <view class="split clock"><text>{{elapsed}}</text><text>{{duration}}</text></view>
+        </view>
+        <button class="link" bindtap="reset">归零</button>
+      </view>
+
+      <view wx:if="{{draft}}" class="editor">
+        <view class="split">
+          <view class="editor-title">{{draft.source ? '编辑声段' : '添加声段'}}</view>
+          <button class="link" disabled="{{!!busy}}" bindtap="close">取消编辑</button>
+        </view>
+        <view class="pair">
+          <view class="cell">
+            <view class="label">起点 · 秒</view>
+            <input class="input" type="digit" value="{{draft.start}}" data-field="start" bindinput="change" disabled="{{!!busy}}"/>
+            <button class="link mark" data-field="start" bindtap="mark" disabled="{{!!busy}}">取播放位置</button>
+          </view>
+          <view class="cell">
+            <view class="label">终点 · 秒</view>
+            <input class="input" type="digit" value="{{draft.end}}" data-field="end" bindinput="change" disabled="{{!!busy}}"/>
+            <button class="link mark" data-field="end" bindtap="mark" disabled="{{!!busy}}">取播放位置</button>
+          </view>
+        </view>
+        <view class="pair">
+          <view class="cell">
+            <view class="label">声音类别</view>
+            <picker value="{{draft.category}}" range="{{groupNames}}" data-field="category" bindchange="change" disabled="{{!!busy}}">
+              <view class="input split">{{groupNames[draft.category]}}<text>▾</text></view>
+            </picker>
+          </view>
+          <view class="cell">
+            <picker range="{{suggestions}}" bindchange="suggest" disabled="{{!!busy}}">
+              <view class="label split">标签<text class="link">常用 ▾</text></view>
+            </picker>
+            <input class="input" value="{{draft.name}}" data-field="name" bindinput="change" maxlength="100" placeholder="例如，鸟鸣" disabled="{{!!busy}}"/>
+          </view>
+        </view>
+        <view class="hint" wx:if="{{draft.source}}">来源 · {{draft.source}}</view>
+        <view class="pair">
+          <button class="btn secondary" bindtap="preview">试听选段</button>
+          <button class="btn" disabled="{{!!busy}}" bindtap="apply">应用到时间轴</button>
+        </view>
+        <button wx:if="{{draft.source}}" class="link danger" disabled="{{!!busy}}" bindtap="remove">删除声段</button>
+      </view>
+
+      <view class="split toolbar">
+        <text class="heading">声音时间轴</text>
+        <button class="link" bindtap="edit" disabled="{{!!busy || editing}}">＋ 添加声段</button>
+      </view>
+      <view wx:if="{{!count}}" class="hint">拖动进度条，选好起点后点添加声段。</view>
+      <view wx:else class="hint">轻点色块可定位并编辑。竖线标出当前播放位置。</view>
+      <view class="tracks">
+        <view wx:for="{{tracks}}" wx:key="group" wx:for-item="track" class="track-row">
+          <view class="track-title">{{track.title}}</view>
+          <view class="rail" style="height:{{track.height}}rpx">
+            <view wx:for="{{track.clips}}" wx:key="id" data-id="{{item.id}}" bindtap="edit"
+                  class="segment tone-{{track.group}} {{draft.id === item.id ? 'focus' : ''}}"
+                  style="left:{{item.x}}%; width:{{item.w}}%; top:{{item.y}}rpx">{{item.name}}</view>
+            <view class="cursor" style="left:{{percent}}%"></view>
+          </view>
+        </view>
+      </view>
+      <view class="pair">
+        <button class="btn" bindtap="save" disabled="{{!!busy || !dirty || editing}}" loading="{{busy === '保存标签'}}">保存标签</button>
+        <button class="btn secondary" bindtap="reload" disabled="{{!!busy}}">重新载入</button>
+      </view>
+      <view class="hint note">{{editing ? '请先将当前声段应用到时间轴。' : dirty ? '修改已放入时间轴，点击保存标签即可导出。' : current.edited_at ? '标签已保存，分析记录随 JSON 一起导出。' : manual ? '点击添加声段，按播放位置填写时间。' : '自动初稿供核听，修改后请保存标签。'}}</view>
+      <button wx:if="{{current.local && (current.edited_at || dirty)}}" class="link" bindtap="restore" disabled="{{!!busy}}">恢复示例初稿</button>
+      <view class="split exports" wx:if="{{!dirty && !editing}}">
+        <button class="link" data-kind="json" disabled="{{!!busy}}" bindtap="download">导出 JSON</button>
+        <button class="link" data-kind="csv" disabled="{{!!busy}}" bindtap="download">导出 CSV</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card" id="event-list" wx:if="{{ready && count}}">
+    <view class="split">
+      <view class="heading">声段明细</view>
+      <text class="hint">{{count}} 段</text>
+    </view>
+    <view class="entry split {{draft.id === item.id ? 'selected' : ''}}" wx:for="{{entries}}" wx:key="id" bindtap="edit" data-id="{{item.id}}">
+      <view class="entry-name">
+        <view class="entry-main"><view class="dot tone-{{item.category}}"></view>{{item.name}}</view>
+        <view class="interval">{{item.interval}}</view>
+      </view>
+      <view class="source">
+        <view>{{item.kind}}  ›</view>
+        <view class="hint">{{item.source}}</view>
+      </view>
+    </view>
+    <view class="split" wx:if="{{pages > 1}}">
+      <button class="link" disabled="{{page === 1}}" bindtap="turn" data-step="-1">上一页</button>
+      <text class="hint">{{page}} / {{pages}}</text>
+      <button class="link" disabled="{{page === pages}}" bindtap="turn" data-step="1">下一页</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{ready}}">
+    <view class="split" bindtap="details">
+      <view class="heading">{{current.local ? '录音来源与标注说明' : '如何读懂标注'}}</view>
+      <text class="link">{{details ? '收起' : '展开'}}</text>
+    </view>
+    <view wx:if="{{details}}">
+      <block wx:if="{{current.local}}">
+        <view class="hint note">录音取自项目的 train_01.wav 第 6.72 至 14.72 秒。原混音截取后转为 16 kHz 单声道，模型对这 8 秒重新分段。JSON 导出文件附有素材来源。</view>
+        <view class="hint note" wx:for="{{credits}}" wx:key="source_url">
+          <view>{{item.title}} · {{item.author}} · {{item.license}}</view>
+          <text class="credit" selectable>{{item.source_url}}</text>
+          <text class="credit" selectable>{{item.license_url}}</text>
+        </view>
+      </block>
+      <view class="hint note" wx:if="{{manual}}">本次使用手动标注。{{current.manual_reason}}</view>
+      <block wx:else>
+        <view class="hint note">本机的 PANNs 模型按类别独立检测。分数表示模型对声音的响应强度，适合用来筛选待核听的片段。</view>
+        <view class="hint note">导出时间精确到 10 毫秒。模型每隔约 320 毫秒给出一次预测，边界请以试听结果为准。</view>
+        <view class="hint note">同一个声源可能同时触发大类和子类。短促或微弱的叫声也可能漏标，低能量与未知声音由录音能量辅助划分。</view>
+      </block>
+    </view>
+  </view>
+</view>

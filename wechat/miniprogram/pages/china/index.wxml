@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">BIRD AUDIO IN CHINA</view>
+    <view class="title">中国鸟鸣</view>
+    <view class="subtitle">按属名或录音编号查找素材，选取最多 5 秒试听。英文名会匹配名录中对应的属。识别模型覆盖 34 个鸟种。</view>
+  </view>
+  <view class="card">
+    <view class="search-line">
+      <input class="input query" maxlength="100" value="{{q}}" bindinput="enter" bindconfirm="search" confirm-type="search" placeholder="例如 Abroscopus 或 3370095" />
+      <button class="btn mini" bindtap="search" loading="{{busy}}" disabled="{{busy}}">搜索</button>
+    </view>
+    <view class="summary">
+      <text class="hint">{{message || (busy ? '正在连接录音库' : '')}}</text>
+      <text class="link" bindtap="refresh">刷新目录</text>
+    </view>
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+  </view>
+  <view class="card chosen" wx:if="{{selected}}">
+    <view class="heading filename">{{selected.name}}</view>
+    <view class="hint">全长 {{durationText}} · {{rate}} kHz</view>
+    <view class="summary offset">
+      <view class="label">起点</view>
+      <input type="digit" class="input seconds" value="{{startText}}" bindinput="typeStart" bindblur="applyStart" confirm-type="done" />
+      <text class="hint">秒</text>
+      <text class="length">{{length}} 秒选段</text>
+    </view>
+    <slider wx:if="{{maxTicks > 0}}" min="0" max="{{maxTicks}}" step="1" value="{{ticks}}" activeColor="#146958" backgroundColor="#d8e5df" block-color="#146958" block-size="18" bindchange="move" />
+    <view class="time-label">{{range}}</view>
+    <view wx:if="{{playing}}" class="summary">
+      <progress percent="{{played}}" stroke-width="3" activeColor="#d77b36" class="progress"/>
+      <text class="hint">{{position}}</text>
+    </view>
+    <view class="actions">
+      <button class="btn secondary" bindtap="listen">{{playing ? '停止' : '试听'}}</button>
+      <button class="btn secondary" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存</button>
+      <button class="btn" bindtap="identify">识别选段</button>
+    </view>
+  </view>
+  <view class="card" wx:if="{{status === 'ready'}}">
+    <view class="summary">
+      <view class="heading">{{term ? '匹配录音' : '全部录音'}} · {{total}}</view>
+      <text class="link" wx:if="{{term}}" bindtap="clear">清空搜索</text>
+    </view>
+    <view wx:if="{{total === 0}}" class="hint">试试文件名中的一部分，或输入录音编号。</view>
+    <view wx:for="{{items}}" wx:key="id" class="record {{selected.id === item.id ? 'opened' : ''}}" bindtap="choose" data-index="{{index}}" hover-class="opened">
+      <view class="metadata">
+        <view class="filename">{{item.name}}</view>
+        <view class="hint">{{item.folder}}</view>
+      </view>
+      <text class="link">{{reading === item.id ? '读取中' : selected.id === item.id ? '已选' : '选段'}}</text>
+    </view>
+    <view class="pager" wx:if="{{pages > 1}}">
+      <button class="btn secondary mini" bindtap="turn" data-step="-1" disabled="{{page === 1 || busy}}">上一页</button>
+      <text class="hint">{{page}} / {{pages}}</text>
+      <button class="btn secondary mini" bindtap="turn" data-step="1" disabled="{{page === pages || busy}}">下一页</button>
+    </view>
+  </view>
+</view>

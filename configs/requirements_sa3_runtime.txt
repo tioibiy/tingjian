@@ -1,0 +1,13 @@
+# Non-framework core dependencies from the official Stable Audio 3 pyproject.
+# Audited 2026-10-15; install in an isolated environment only.
+# This file does NOT install Stable Audio 3, torch, or torchaudio.
+# It does NOT establish compatibility with the upstream torch==2.7.1 pin.
+einops>=0.8.2
+einops-exts>=0.0.4
+numpy>=2.2.6
+packaging>=26.0
+safetensors>=0.7.0
+tqdm>=4.67.3
+huggingface-hub>=1.7.1
+transformers>=5.8.0
+soundfile>=0.13.1

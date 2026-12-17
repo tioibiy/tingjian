@@ -1,0 +1,17 @@
+{
+  "name": "xc-pilot-v1",
+  "species": ["Parus major", "Cyanistes caeruleus", "Erithacus rubecula", "Turdus merula", "Fringilla coelebs", "Phylloscopus collybita"],
+  "types": ["song", "call", "alarm call", "begging call", "flight call"],
+  "quality": "AB",
+  "per_cell": 40,
+  "max_per_recorder_cell": 3,
+  "minimum_cell_recordings": 30,
+  "minimum_cell_recorders": 5,
+  "minimum_test_recordings_to_report": 10,
+  "minimum_test_recorders_to_report": 3,
+  "allow_noncommercial": true,
+  "max_pages_per_query": 1,
+  "api_delay_seconds": 3,
+  "download_delay_seconds": 3,
+  "notes": "Candidate taxa only; actual enabled species/type cells depend on audited support. Special types are missing rather than negative when unannotated."
+}

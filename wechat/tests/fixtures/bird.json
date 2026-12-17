@@ -1,0 +1,162 @@
+{
+  "id": "0c9693ca46d5439bb23bdbbaafb84468",
+  "kind": "recognize",
+  "title": "鸟鸣声景版 · 示例",
+  "status": "completed",
+  "message": "处理完成",
+  "created_at": "2026-12-13T12:21:07.982339+00:00",
+  "request": {
+    "animal": "bird",
+    "breed": null,
+    "model": "soundscape"
+  },
+  "audio_info": {
+    "duration_seconds": 0.43,
+    "sample_rate": 32000,
+    "format": "FLAC",
+    "channels": 1,
+    "rms": 0.015417645563150832,
+    "sha256": "2d650f7513b43be826af7eae280270e94c26f251eec998e408395b00f5302df0",
+    "waveform": [
+      20,
+      19,
+      18,
+      31,
+      29,
+      40,
+      45,
+      46,
+      50,
+      45,
+      45,
+      49,
+      54,
+      47,
+      46,
+      58,
+      54,
+      51,
+      58,
+      63,
+      57,
+      64,
+      60,
+      56,
+      50,
+      100,
+      58,
+      54,
+      60,
+      69,
+      54,
+      45,
+      43,
+      39,
+      39,
+      47,
+      41,
+      44,
+      40,
+      32,
+      33,
+      31,
+      27,
+      26,
+      25,
+      29,
+      26,
+      27
+    ],
+    "source": {
+      "credit": "Dominique Guillerme · XC817770 · CC BY-NC-SA 4.0",
+      "recording": "https://xeno-canto.org/817770",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "clip": "6.19 至 6.62 秒，截取后转为 PCM16 WAV",
+      "annotation": "CEB v1.1 · CC BY 4.0 · https://zenodo.org/records/21821133"
+    }
+  },
+  "result": {
+    "summary": [
+      {
+        "title": "鸟种",
+        "label": "暂不判断",
+        "low_confidence": true,
+        "threshold": 0.9999603727838595,
+        "scores": [
+          {
+            "label": "Eurasian Treecreeper",
+            "score": 0.9981211938090702,
+            "code": "Certhia familiaris"
+          },
+          {
+            "label": "Short-toed Treecreeper",
+            "score": 0.0018776787327460043,
+            "code": "Certhia brachydactyla"
+          },
+          {
+            "label": "歐亞黑鶇",
+            "score": 8.921729595885682e-07,
+            "code": "Turdus merula"
+          },
+          {
+            "label": "European Robin",
+            "score": 6.480204302505035e-08,
+            "code": "Erithacus rubecula"
+          },
+          {
+            "label": "Redwing",
+            "score": 5.7304685416204956e-08,
+            "code": "Turdus iliacus"
+          }
+        ]
+      },
+      {
+        "title": "鸣叫类型",
+        "label": "联系鸣叫",
+        "low_confidence": false,
+        "threshold": 0.7805987453067103,
+        "scores": [
+          {
+            "label": "联系鸣叫",
+            "score": 0.9918524344541847,
+            "code": "contact call"
+          },
+          {
+            "label": "歌声",
+            "score": 0.0041998111326547625,
+            "code": "song"
+          },
+          {
+            "label": "一般鸣叫",
+            "score": 0.0011428286848156474,
+            "code": "call"
+          },
+          {
+            "label": "啄击鼓声",
+            "score": 0.001005396570845654,
+            "code": "drumming"
+          },
+          {
+            "label": "警戒鸣叫",
+            "score": 0.0009131500101852111,
+            "code": "alarm call"
+          }
+        ]
+      }
+    ],
+    "note": "候选分数用于排序，覆盖34个鸟种和7类鸣叫。联系鸣叫类标注，可能用于个体间保持联系。"
+  },
+  "finished_at": "2026-12-13T12:21:10.474265+00:00",
+  "record_url": "/demo/bird.json",
+  "audio_url": "/demo/bird.wav",
+  "audio_extension": "wav",
+  "offline": true,
+  "playback_info": {
+    "duration_seconds": 0.43,
+    "sample_rate": 32000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.015417645563150832,
+    "sha256": "d78acbafe679de80827aea93380c9010e71789d006c45422e5ffb0320d8a5d1c"
+  }
+}

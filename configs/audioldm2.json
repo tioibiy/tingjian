@@ -1,0 +1,8 @@
+{
+  "backend": "audioldm2",
+  "model_id": "cvssp/audioldm2",
+  "revision": "main",
+  "num_inference_steps": 200,
+  "guidance_scale": 3.5,
+  "negative_prompt": "Low quality, speech, music."
+}

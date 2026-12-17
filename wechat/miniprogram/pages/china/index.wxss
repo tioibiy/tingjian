@@ -1,0 +1,19 @@
+.search-line, .summary, .record, .pager, .actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 16rpx;
+}
+.search-line .query, .metadata, .progress { flex: 1; min-width: 0; }
+.search-line .query { font-size: 25rpx; }
+.mini { width: auto; min-width: 114rpx; padding-left: 20rpx; padding-right: 20rpx; flex-shrink: 0; margin: 0; }
+.link { color: #146958; font-size: 26rpx; font-weight: 600; padding: 14rpx 0; flex-shrink: 0; }
+.record { padding: 20rpx 8rpx; border-top: 1rpx solid #e5ebe5; }
+.filename { word-break: break-all; font-size: 29rpx; font-weight: 600; line-height: 1.5; }
+.opened { background: #eaf5ee; border-radius: 16rpx; }
+.pager, .actions { margin-top: 22rpx; }
+.actions button { flex: 1; min-width: 0; padding-left: 4rpx; padding-right: 4rpx; margin: 0; }
+.actions button:last-child { flex: 1.35; }
+.offset { margin-top: 18rpx; justify-content: flex-start; }
+.offset .seconds { width: 150rpx; text-align: center; }
+.length { font-size: 24rpx; color: #a9571d; margin-left: auto; }
+.time-label { color: #146958; font-size: 28rpx; font-weight: 600; text-align: center; }
+.chosen { border-top: 6rpx solid #146958; }
+.chosen slider { margin: 24rpx 14rpx; }

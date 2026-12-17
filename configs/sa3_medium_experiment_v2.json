@@ -1,0 +1,11 @@
+{
+  "backend": "stable-audio-3",
+  "model_id": "medium-base",
+  "revision": "c397d9a6912dc8b1f71a80e7b9673f4d307e7f8c",
+  "local_model_dir": "models/stable-audio-3-medium-base",
+  "num_inference_steps": 50,
+  "guidance_scale": 7.0,
+  "negative_prompt": "",
+  "max_duration_seconds": 120,
+  "experiment_name": "SA3 medium-base 候选"
+}

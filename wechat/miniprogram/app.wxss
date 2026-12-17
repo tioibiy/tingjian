@@ -1,0 +1,21 @@
+page { background:#f6f6ef; color:#183b33; font-size:28rpx; line-height:1.55; font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+.page { max-width: 870rpx; padding: 24rpx 32rpx calc(54rpx + env(safe-area-inset-bottom)); margin:0 auto; box-sizing:border-box; }
+.hero { margin: 18rpx 6rpx 34rpx; }
+.eyebrow { color:#146958; letter-spacing:4rpx; font-size:22rpx; font-weight:650; }
+.title { font-size:52rpx; font-weight:700; line-height:1.27; margin:10rpx 0 16rpx; letter-spacing:1rpx; color:#123f35; }
+.subtitle { color:#547067; font-size:27rpx; line-height:1.68; }
+.card { margin-bottom:24rpx; padding:30rpx; border:1rpx solid #e2e8df; border-radius:30rpx; background:#fff; box-shadow:0 6rpx 24rpx rgba(30,72,56,.035); }
+.heading { font-weight:650; font-size:34rpx; color:#183e34; line-height:1.4; margin-bottom:20rpx; }
+.label { font-size:26rpx; font-weight:600; color:#466058; margin:24rpx 0 12rpx; }
+.hint { color:#647c73; font-size:24rpx; margin:16rpx 0; line-height:1.65; overflow-wrap:anywhere; }
+.row { display:flex; align-items:center; gap:16rpx; }
+button { font-size:28rpx; line-height:1.4; background:transparent; color:#146958; }
+button::after { border:0; }
+.btn { box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:20rpx 26rpx; margin:18rpx 0 0; min-height:82rpx; border-radius:21rpx; background:#146958; color:white; font-size:28rpx; font-weight:600; line-height:1.5; }
+.secondary { color:#146958; background:#e7f1eb; }
+.btn[disabled] { color:#89a39a; background:#edf2ef; }
+.btn.button-hover,.btn:active { opacity:.78; }
+.pill { display:inline-flex; align-items:center; justify-content:center; padding:14rpx 24rpx; font-size:26rpx; color:#365f54; background:#eff4ee; border-radius:60rpx; }
+.active { color:white; background:#146958; }
+.input { border:1rpx solid #dce7de; border-radius:16rpx; padding:16rpx 20rpx; background:#f7f9f6; min-height:48rpx; color:#163c32; font-size:28rpx; }
+.error { color:#93411e; font-size:25rpx; line-height:1.6; background:#fcf0e5; padding:20rpx 24rpx; border-radius:18rpx; margin:20rpx 0; word-break:break-all; }

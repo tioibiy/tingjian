@@ -1,0 +1,39 @@
+{
+  "schema_version": "animal-voice-dog-emotion-protocol-v1",
+  "seed": 20261016,
+  "source_commit": "6b73c5fce55fc132e97db6a76899f8594a955f59",
+  "hf_split_commit": "c0617b15562882b9eee4cc1bcb8e6aa80e51bd34",
+  "clean_manifest_sha256": "20a35721d2af8d4cc2127deef60ad87876106741b4e6a70f51bc753878591917",
+  "expected_clean_counts": {
+    "husky": {"train": 498, "validation": 98, "test": 98},
+    "shiba": {"train": 498, "validation": 100, "test": 98}
+  },
+  "duplicate_policy": "before model training remove all 10 members of all 5 exact PCM duplicate groups, preserve original files and labels",
+  "tasks": ["arousal", "valence"],
+  "breeds": ["husky", "shiba"],
+  "labels": {
+    "arousal": ["Low", "Medium", "High"],
+    "valence": ["Negative", "Neutral", "Positive"]
+  },
+  "feature_families": ["acoustic", "panns", "duration_rms"],
+  "primary_candidate_families": ["acoustic", "panns"],
+  "C_grid": [0.01, 0.1, 1.0],
+  "class_weight_grid": [null, "balanced"],
+  "max_iter": 2000,
+  "temperature_grid": [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0],
+  "selection_metric": "official_validation_macro_f1",
+  "selection_tie_break": "configuration_order_then_feature_order",
+  "fitting_data": "cleaned_official_train_only",
+  "selection_data": "cleaned_official_validation_only",
+  "calibration_data": "cleaned_official_validation_only",
+  "test_policy": "official test is evaluated after every hyperparameter, temperature and primary family is fixed; no selection from test results",
+  "identity_limit": "public labels lack dog, owner and source-video identity; official validation/test identity isolation cannot be independently verified",
+  "test_identity_claim": "the paper states train/test dogs differ; this cannot be independently verified from released metadata",
+  "low_confidence_threshold": 0.6,
+  "low_confidence_meaning": "fixed reporting rule only, not validated open-set rejection",
+  "cpu_threads": 4,
+  "panns_short_input_rule": "append zero samples to reach 0.32 seconds only for PANNs input; acoustic features and original audio retain true duration",
+  "protocol_revision_before_any_training": "replaced proposed train-internal CV with verified author's official HF validation split; excluded all exact duplicate groups after source audit",
+  "emotion_meaning": "human-perceived arousal and valence labels assigned from videos, not direct measurements of subjective animal emotion or intention",
+  "use_scope": "research_noncommercial"
+}

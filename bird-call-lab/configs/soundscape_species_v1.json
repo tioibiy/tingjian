@@ -1,0 +1,17 @@
+{
+  "schema": "soundscape-species-v1",
+  "combined_manifest_sha256": "2297e811c15ab0b07bc41371431cf0a6dcfcb4aeb66f41d4718794b5cd68632a",
+  "release_sha256": "e4f29d2f63239c769917c51a205c325c370334f90a65dfa4108f298b16c7662e",
+  "labels_sha256": "b50b77b7c3dfe40cd637e8cccdca0173a0a4ddee8867b830ff3c1a566f477f16",
+  "seed": 20261212,
+  "training_sources": ["xc", "combined"],
+  "dimensions": [1024, 2048],
+  "regularizations": [10, 100],
+  "native_logit_weights": [0, 0.5, 1, 2, 4],
+  "selection": "Maximize mean of XC and soundscape validation species macro-F1 over present truth classes. Earliest tie wins. Keep XC within 0.02 of release. Score old head and native-only on the same validation rows. Control trained on XC alone for every augmented candidate.",
+  "xc_f1_tolerance": 0.02,
+  "threshold": {"target_accuracy": 0.85, "min_accepted": 20, "minimum_score": 0.55},
+  "type_policy": "Keep the original global XC MLP and its threshold. Soundscape annotations supervise species only.",
+  "holdout": "Freeze one selected artifact before any predictions on TR011 and TR016. Compare to the frozen release and check historical XC regression. No subsequent selection.",
+  "expected_splits": {"xc_train": 1694, "xc_validation": 684, "sc_train": 2382, "sc_validation": 299, "sc_test": 138}
+}

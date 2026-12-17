@@ -1,0 +1,28 @@
+{
+  "schema_version": "animal-voice-clap-config-v1",
+  "model_id": "laion/clap-htsat-unfused",
+  "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+  "local_model_dir": "models/clap-htsat-unfused",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "license_declared_on_model_card": "apache-2.0",
+  "model_card_url": "https://huggingface.co/laion/clap-htsat-unfused/blob/8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a/README.md",
+  "metadata_url": "https://huggingface.co/api/models/laion/clap-htsat-unfused/revision/8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a?blobs=true",
+  "verified_date": "2026-10-16",
+  "expected_weight_file": "pytorch_model.bin",
+  "expected_weight_bytes": 614525833,
+  "expected_weight_sha256": "1cd3c601bc4afe0fa87be3de4c13dd2cfadd249fac1e29acf74a9b296c3219bb",
+  "required_files": [
+    "README.md",
+    "config.json",
+    "merges.txt",
+    "preprocessor_config.json",
+    "pytorch_model.bin",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ],
+  "score": "cosine_similarity_of_audio_and_text_embeddings",
+  "limits": "Semantic proxy only, not probability or naturalness. AudioLDM2 shares the CLAP family and requires additional independent listening/other encoders. Do not select generation seeds on held-out test scores."
+}

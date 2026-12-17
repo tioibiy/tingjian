@@ -1,0 +1,9 @@
+# Match local CPU analysis environment and isolated GPU environment.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+soundfile==0.14.0
+ai-edge-litert==2.3.0
+# Use CPU or CUDA 12.8 official wheels as appropriate; do not replace an existing torch blindly.
+torch==2.8.0
+torchaudio==2.8.0

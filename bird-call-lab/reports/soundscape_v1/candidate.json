@@ -1,0 +1,28 @@
+{
+  "stage": "soundscape_preview",
+  "model_path": "runs/ceb_soundscape_species_v1/model.joblib",
+  "model_sha256": "609718c4ab3e7a65052a4c13302a437b4ffca97b14a28dcd643112df4a475eec",
+  "species_head": {
+    "source": "combined",
+    "dims": 2048,
+    "C": 10,
+    "native_weight": 2
+  },
+  "type_head": "unchanged XC MLP",
+  "note": "声景试用版 · 预留声景138段中，第一候选命中91段。超过采纳阈值的34段中有33段正确。鸣叫类型沿用原模型。",
+  "species_count": 34,
+  "type_count": 7,
+  "confirmation": {
+    "n": 138,
+    "correct": 91,
+    "accuracy": 0.6594202898550725,
+    "species_present": 23,
+    "macro_f1": 0.6528977407188238,
+    "threshold": 0.9999603727838595,
+    "accepted": 34,
+    "accepted_correct": 33,
+    "coverage": 0.2463768115942029,
+    "accepted_accuracy": 0.9705882352941176
+  },
+  "release_unchanged": true
+}

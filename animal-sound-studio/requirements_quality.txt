@@ -1,0 +1,4 @@
+# Install into vendor/quality_dependencies to keep existing recognition packages unchanged.
+# numpy and scipy are already provided by .venv-analysis.
+pyloudnorm==0.1.1
+future==1.0.0

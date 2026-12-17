@@ -1,0 +1,63 @@
+<view class="page pet">
+  <view class="spread top">
+    <view class="title">听听它的声音</view>
+    <view class="offline">{{total}} 段实录 · 离线</view>
+  </view>
+  <view wx:if="{{!total}}" class="empty">请在项目根目录运行 <text selectable>python wechat/tools/import_demo.py --apply</text>，重新编译即可试听公开选段。识别页可以直接录制猫叫或犬吠。</view>
+  <block wx:else>
+  <view class="subtitle">先调低音量，点一下播一段。宠物躲开或显得紧张时，请立即停止。</view>
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="id" role="button" data-id="{{item.id}}" bindtap="changeTab"
+      class="tab {{active === item.id ? 'chosen' : ''}}">{{item.name}}{{item.id === 'saved' && savedCount ? ' ' + savedCount : ''}}</view>
+  </view>
+  <view class="groups" wx:if="{{groups.length}}">
+    <view role="button" wx:for="{{groups}}" wx:key="id" class="group {{group === item.id ? 'current' : ''}}"
+      data-id="{{item.id}}" bindtap="changeGroup">{{item.name}}</view>
+  </view>
+  <view class="shelf">
+    <view class="cover {{active}}">
+      <view class="spread">
+        <view class="mood">{{title}}</view><text class="count">{{list.length}} 段</text>
+      </view>
+      <view class="caption">{{description}}</view>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view wx:if="{{!list.length}}" class="empty">在猫咪或狗狗页点 ☆，把喜欢的声音放到这里。</view>
+    <view wx:for="{{list}}" wx:key="id" class="item {{playing === item.id ? 'listening' : ''}}">
+      <view class="spread">
+        <view class="clip" bindtap="play" role="button" data-id="{{item.id}}" aria-label="{{playing === item.id ? '停止' : '播放'}}{{item.title}}">
+          <view class="circle"><view class="{{playing === item.id ? 'square' : 'arrow'}}"></view></view>
+          <view class="content">
+            <view class="spread">
+              <view class="name">{{item.title}}</view>
+              <text class="duration">{{playing === item.id ? '停止' : item.time}}</text>
+            </view>
+            <view wx:if="{{item.label}}" class="saved-label">{{item.label}}</view>
+            <view class="wave">
+              <view wx:for="{{item.bars}}" wx:for-item="bar" wx:for-index="i" wx:key="i"
+                class="bar {{playing === item.id && progress > i ? 'heard' : ''}}" style="height:{{bar}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view role="button" class="star {{item.saved ? 'marked' : ''}}" bindtap="favorite"
+          data-id="{{item.id}}" aria-label="{{item.saved ? '取消收藏' : '收藏'}}{{item.title}}">{{item.saved ? '★' : '☆'}}</view>
+      </view>
+      <view wx:if="{{details}}" class="origin"><text selectable>{{item.credit}}</text></view>
+    </view>
+  </view>
+  </block>
+  <view class="spread foot" role="button" bindtap="details">
+    <text>标签和录音来源</text><text class="toggle">{{details ? '收起' : '展开'}}</text>
+  </view>
+  <view wx:if="{{details}}" class="credits">
+    <view>标题采用资料集标签或录音者描述。犬声的平静到兴奋对应人工评分中的低到高唤醒度，选段的效价均为正向。判断自家宠物的状态时，请同时观察它的动作。</view>
+    <view>猫咪 · Yagya Raj Pandeya，Cat Sound Classification Dataset，Zenodo 4724180。仅供课程研究预览。</view>
+    <view>狗狗 · Tuan M. Dang 等，EmotionalCanines，2025。犬声选段沿用 CC BY-NC-SA 4.0。</view>
+    <view>日常 · Freesound，来自 FSD50K。每段录音的作者与许可见对应波形下方。</view>
+    <view>原声经过音量调整和转码，部分录音作了节选和低频滤波。</view>
+    <view><text selectable>zenodo.org/records/4724180</text></view>
+    <view><text selectable>github.com/tmdang1101/EmotionalCanines</text></view>
+    <view><text selectable>creativecommons.org/licenses/by-nc-sa/4.0/</text></view>
+    <view><text selectable>creativecommons.org/licenses/by/3.0/</text></view>
+  </view>
+</view>

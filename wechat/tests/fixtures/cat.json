@@ -1,0 +1,113 @@
+{
+  "id": "410ff513ac6b41c4818ebdfade42853a",
+  "kind": "recognize",
+  "title": "猫叫情境 · 示例",
+  "status": "completed",
+  "message": "处理完成",
+  "created_at": "2026-12-13T12:21:07.997701+00:00",
+  "request": {
+    "animal": "cat",
+    "breed": null,
+    "model": "original"
+  },
+  "audio_info": {
+    "duration_seconds": 2.2815,
+    "sample_rate": 8000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.08295917515790249,
+    "sha256": "184201b66f3541ee0af064ede88e2e84730f24f3dd834d94b4afbd7ddb98f845",
+    "waveform": [
+      8,
+      15,
+      15,
+      11,
+      10,
+      9,
+      10,
+      9,
+      12,
+      11,
+      23,
+      26,
+      35,
+      93,
+      83,
+      91,
+      90,
+      21,
+      17,
+      20,
+      91,
+      91,
+      48,
+      91,
+      96,
+      90,
+      95,
+      95,
+      96,
+      93,
+      94,
+      97,
+      97,
+      97,
+      100,
+      88,
+      26,
+      13,
+      28,
+      21,
+      13,
+      9,
+      10,
+      11,
+      10,
+      17,
+      17,
+      18
+    ],
+    "source": {
+      "credit": "CatMeows · Ludovico 等 · MMM 2021 · 非商业科研用途",
+      "recording": "https://zenodo.org/records/4008297",
+      "clip": "B_ANI01_MC_FN_SIM01_101.wav"
+    }
+  },
+  "result": {
+    "summary": [
+      {
+        "title": "采集情境",
+        "label": "主人在家梳毛",
+        "scores": [
+          {
+            "label": "主人在家梳毛",
+            "score": 0.5061402979789323
+          },
+          {
+            "label": "等待食物",
+            "score": 0.3473431049308238
+          },
+          {
+            "label": "在陌生环境中独处",
+            "score": 0.14651659709024395
+          }
+        ],
+        "low_confidence": false
+      }
+    ],
+    "note": "猫叫模型在三种采集情境间进行判断。"
+  },
+  "finished_at": "2026-12-13T12:21:15.224637+00:00",
+  "record_url": "/demo/cat.json",
+  "audio_url": "/demo/cat.wav",
+  "audio_extension": "wav",
+  "offline": true,
+  "playback_info": {
+    "duration_seconds": 2.2815,
+    "sample_rate": 8000,
+    "format": "WAV",
+    "channels": 1,
+    "rms": 0.08295917515790249,
+    "sha256": "fe4adabfcab2fe13b6392ff58f0c6c0ad719d6a8f7ab21348d83385f147c087a"
+  }
+}

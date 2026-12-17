@@ -1,0 +1,26 @@
+{
+  "protocol": "birdcall-ceb-full-v2-20261020",
+  "declared_before_final_test": true,
+  "manifest_sha256": "afac6c5b8828d6d849bdb554c80033f7d8327b87dc55c12070136f50a9a50975",
+  "split_file": "data/ceb/split_full_v1.json",
+  "split_sizes": {"train": 1694, "validation": 684, "test": 614},
+  "feature_candidates": ["logmel", "hybrid (frozen BEATs + logmel)", "frozen BirdNET v2.4 embeddings"],
+  "classifier_candidates": ["linear", "mlp"],
+  "regularizations": [0.1, 1, 10],
+  "type_conditioning_candidates": ["global", "predicted species when an eligible conditional head exists"],
+  "minimum_training_count": 10,
+  "minimum_training_groups": 5,
+  "support_threshold_revision": "v1 used count 20. Train-only counts showed alarm=18 from 12 parents/11 recordists and excitement=14 from 8 parents/8 recordists. All three formal v2 candidates use count 10 with group minimum unchanged. interaction=6 from 3 parents/2 recordists remains unsupported. No test performance was examined for this decision.",
+  "selection": "Highest mean validation macro-F1 of species and type; deterministic earliest tie. Same dataset identity, split, supported vocabulary and inference source hashes are required.",
+  "rejection": {"validation_target_accuracy": 0.85, "minimum_accepted_validation_examples": 20, "guarantee": false},
+  "test_policy": "Finalize only the validation-selected model once, with frozen weights, vocabulary and thresholds. Include unsupported truth classes in overall metrics. Never adjust after observing internal or external test results.",
+  "external_test": {
+    "dataset": "CEB v1.1 published test_soundscape",
+    "maximum_events": 2000,
+    "selection": "Take smallest SHA256 hashes of annotation row identifiers before reading model scores, then apply fixed duration/validity filters.",
+    "task": "Oracle event-boundary classification, not continuous soundscape detection.",
+    "scope": "Report all eligible sampled truth and supported-vocabulary subset separately; disclose recording/recordist/site independence limits. External results cannot be used for choosing or retuning this release."
+  },
+  "uncertainty": "Group bootstrap final predictions, 1000 replicates, fixed seed; retain per-class support and confusion matrices.",
+  "limitations": ["Pretrained encoder source overlap is unknown.", "Exact source and file/PCM separation does not exclude all related field sessions or edited near duplicates.", "Classification scores are not calibrated probabilities; unknown-bird/noise rejection is unvalidated.", "Types are annotations, not verified inner thoughts or causal behavioral meaning."]
+}

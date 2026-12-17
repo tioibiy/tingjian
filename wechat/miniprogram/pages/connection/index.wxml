@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">听见 · 预览版</view>
+    <view class="title">连接电脑</view>
+    <view class="subtitle">电脑提供完整识别和声音生成。选择电脑识别或上传标注时，录音会保存在这台电脑上。</view>
+  </view>
+  <view class="card">
+    <view wx:if="{{dev}}" class="row">
+      <view class="pill {{local?'active':''}}" bindtap="mode" data-mode="local">电脑模拟器</view>
+      <view class="pill {{!local?'active':''}}" bindtap="mode" data-mode="phone">手机预览</view>
+    </view>
+    <block wx:if="{{local}}">
+      <view class="label">开发者工具</view>
+      <view class="hint">在项目根目录双击「启动微信小程序.cmd」，保持服务窗口开启。</view>
+      <view class="local">127.0.0.1:8770</view>
+    </block>
+    <block wx:else>
+      <view class="heading" wx:if="{{!dev}}">手机预览</view>
+      <view class="hint">手机和电脑连接同一 Wi-Fi。在电脑上双击「启动手机预览服务.cmd」，保持服务窗口开启。</view>
+      <view class="hint">若微信提示域名校验，点右上角「···」，在「开发调试」中选「打开调试」。重新进入小程序再连接。</view>
+      <view class="label">电脑地址</view>
+      <input class="input" disabled="{{connecting}}" data-field="host" bindinput="change" value="{{host}}" placeholder="填写电脑窗口中的 Wi-Fi 地址" maxlength="40"/>
+      <view class="label">本次连接码</view>
+      <input class="input" disabled="{{connecting}}" type="number" password maxlength="10" data-field="code" bindinput="change" value="{{code}}" placeholder="10位数字"/>
+      <view class="hint">地址保存在这台设备上，连接码仅用于本次会话。本地预览通过 HTTP 传输，请在自己的网络中使用。</view>
+    </block>
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+    <block wx:if="{{probe}}">
+      <view class="hint">用手机浏览器打开下方地址，看到「听见服务已连通」就能确认网络可达。若打不开，请核对电脑上的服务窗口和 Wi-Fi，访客网络可能隔离设备。</view>
+      <view class="probe" bindtap="copyProbe" role="button">{{probe}} · 复制</view>
+    </block>
+    <button class="btn" loading="{{connecting}}" disabled="{{connecting}}" bindtap="check">连接并返回</button>
+  </view>
+  <view class="card">
+    <view class="heading">{{localOnly ? '正在使用本机模式' : '本机模式'}}</view>
+    <view class="hint">识别页选猫叫或犬吠，录一段声音，点本机识别。互动页可以直接听猫狗实录，收藏留在当前设备。</view>
+    <view class="hint">鸟鸣示例带有预先计算的结果。生成页可试听训练前后的猫叫，标注页可编辑一段混合录音。核听页提供一组盲听。</view>
+    <button class="btn secondary" disabled="{{connecting}}" bindtap="useLocal">{{localOnly ? '继续使用本机模式' : '切换到本机模式'}}</button>
+  </view>
+</view>

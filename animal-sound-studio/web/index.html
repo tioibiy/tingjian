@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听见 · 动物声音工作台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="听见首页"><span class="brandmark"><i></i><i></i><i></i><i></i><i></i></span><span>听见<small>ANIMAL SOUND STUDIO</small></span></a>
+  <div class="nav-label">工作空间</div>
+  <nav aria-label="主导航"><button class="nav active" data-view="recognition"><span>◎</span>声音识别</button><button class="nav" data-view="generation"><span>≋</span>条件生成</button><button class="nav" data-view="comparison"><span>⇄</span>训练前后对照</button><button class="nav" data-view="quality"><span>♫</span>听感实验</button></nav>
+  <div class="sidebar-note"><span class="status-dot"></span>在你的电脑上处理<p>猫、狗和鸟的声音，<br>在一个工作台里探索。</p></div>
+  <div class="sidebar-bottom">研究工作台 <span>v1.0</span></div>
+</aside>
+<main>
+  <header><span>动物声音实验室 <b>/</b> <span id="breadcrumb">声音识别</span></span><span class="local-badge">● 本地工作空间</span></header>
+  <div class="page-heading"><div><div class="eyebrow">LISTEN · UNDERSTAND · CREATE</div><h1 id="page-title">听见它们的声音。</h1><p id="page-subtitle">从一段声音开始，探索猫狗的发声状态与鸟类的鸣叫。</p></div><span class="edition">3 类动物<br><strong>一个入口</strong></span></div>
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <section id="recognition" class="view">
+    <div class="work-grid"><div class="panel input-panel">
+      <div class="panel-heading"><h2>识别一段声音</h2><span class="step">01 / INPUT</span></div>
+      <p class="field-label">先选择录音中的动物</p>
+      <div class="animal-picker" id="animal-picker"><button data-animal="cat" class="animal selected" aria-pressed="true"><span>猫</span><small>采集情境</small></button><button data-animal="dog" class="animal" aria-pressed="false"><span>狗</span><small>唤醒度与效价</small></button><button data-animal="bird" class="animal" aria-pressed="false"><span>鸟</span><small>鸟种与鸣叫类型</small></button></div>
+      <label id="recognition-breed-wrap" class="field" hidden>犬种<select id="recognition-breed"><option value="husky">哈士奇</option><option value="shiba">柴犬</option></select></label>
+      <label class="dropzone" id="dropzone" for="audio-file"><span class="upload-icon">↑</span><strong id="file-title">拖入音频，或点击选择</strong><span id="file-caption">WAV · FLAC · MP3 · OGG</span><small>不超过 30 MB / 30 秒，推荐清晰的 1–5 秒单声源片段</small><input id="audio-file" type="file" accept=".wav,.flac,.mp3,.ogg,audio/*"></label>
+      <audio id="upload-player" controls hidden></audio>
+      <p class="scope" id="recognition-scope">猫的模型识别梳毛、等待食物、陌生环境独处三个采集情境。</p>
+      <button id="recognize" class="primary" disabled>开始识别 <span>↗</span></button>
+      <button id="try-example" class="text-button">没有录音？试一段真实示例 →</button>
+    </div>
+    <div class="panel result-panel"><div class="panel-heading"><h2>识别结果</h2><span class="step">02 / RESULT</span></div><div id="recognition-result" aria-live="polite"><div class="empty-result"><div class="sound-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>等待一段声音</h3><p>上传录音后，这里会显示候选类别、<br>模型分数和需要保留的判断。</p></div></div></div></div>
+    <div class="evidence-strip"><strong>让结果有据可循</strong><span>猫：采集情境</span><span>狗：人工感知情绪</span><span>鸟：鸟种与标注类型</span><small>识别结果不等于动物的内心想法。</small></div>
+  </section>
+  <section id="generation" class="view" hidden>
+    <div class="work-grid"><div class="panel input-panel"><div class="panel-heading"><h2>按条件生成叫声</h2><span class="step">01 / CREATE</span></div>
+      <form id="generate-form"><label class="field">动物<select id="gen-animal"><option value="cat">猫</option><option value="dog">狗</option></select></label>
+      <label class="field" id="gen-cat-mode-wrap">猫叫条件<select id="gen-cat-mode"><option value="emotion">情绪与行为标签 · 小样本试验</option><option value="context">采集情境 · CatMeows</option></select></label>
+      <label class="field" id="gen-emotion-wrap">作者标注类别<select id="gen-emotion"></select></label>
+      <label class="field" id="gen-context-wrap">采集情境<select id="gen-context"><option value="B">主人梳毛</option><option value="F">等待食物</option><option value="I">陌生环境独处</option></select></label>
+      <div id="gen-dog-fields" hidden><label class="field">犬种<select id="gen-breed"><option value="husky">哈士奇</option><option value="shiba">柴犬</option></select></label><div class="field-pair"><label class="field">唤醒度<select id="gen-arousal"><option value="Low">低唤醒</option><option value="Medium">中唤醒</option><option value="High">高唤醒</option></select></label><label class="field">效价<select id="gen-valence"><option value="Negative">负效价</option><option value="Neutral">中性</option><option value="Positive">正效价</option></select></label></div></div>
+      <div class="field-pair"><label class="field">时长（秒）<input id="gen-duration" type="number" min="1" max="5" step="1" value="5" required></label><label class="field">随机种子<input id="gen-seed" type="number" min="0" max="4294967295" step="1" value="101" required></label></div>
+      <label class="field">生成方式<select id="gen-variant"><option value="trained">条件模型 · 训练后</option><option value="both">成对比较 · 训练前与训练后</option><option value="base">基础模型 · 训练前</option></select></label>
+      <div class="field-pair"><label class="field">条件微调强度<select id="gen-strength"><option value="1">1 · 原训练强度</option><option value="0.5">0.5</option><option value="0.25">0.25</option><option value="0">0 · 关闭条件微调</option></select></label><label class="field">波形处理<select id="gen-output-mode"><option value="safe">保留波形 · 留出余量</option><option value="legacy">旧截断处理 · 对照</option></select></label></div>
+      <p class="scope" id="generation-scope">猫的条件来自真实采集情境，不将情境直接改写为开心或悲伤。</p><div id="generation-state" class="model-state">读取模型状态…</div><button id="generate" class="primary" type="submit" disabled>生成声音 <span>↗</span></button></form>
+    </div><div class="panel result-panel"><div class="panel-heading"><h2>生成与试听</h2><span class="step">02 / LISTEN</span></div><div id="generation-result" aria-live="polite"><div class="empty-result"><div class="sound-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>把条件变成声音</h3><p>选择条件后生成新的音频。<br>相同种子可以用于训练前后的成对对照。</p></div></div></div></div>
+  </section>
+  <section id="comparison" class="view" hidden><div class="panel"><div class="panel-heading"><h2>固定条件下，听见变化</h2><span class="step">BEFORE / AFTER</span></div><p class="scope">同一条件、时长、种子和采样参数，分别使用基础模型与新训练的条件模型。模型评分是参考，实际听感需要盲听。</p><label class="field">对照实验<select id="comparison-profile"><option value="comparison">猫情境与犬叫情绪 · 21 条件</option><option value="cat-emotion-comparison">猫叫情绪与行为标签 · 10 类小样本试验</option></select></label><div id="comparison-content">对照实验尚未完成。</div></div></section>
+  <section id="quality" class="view" hidden><div class="panel"><div class="panel-heading"><h2>同样响度，比较声音本身</h2><span class="step">LISTENING LAB</span></div><p class="scope">比较波形处理与四档微调强度。每组已匹配响度；不同组的音量可能不同。先用较低设备音量试听，留意刺耳失真、杂音与发声是否自然。</p><div id="quality-content">正在读取实验…</div></div></section>
+  <section class="history-section"><div class="history-heading"><h2>最近记录 <span id="history-count">0</span></h2><span>保存在本机，可随时试听和下载</span></div><div id="history" class="history"><div class="history-empty">还没有记录，开始第一次声音探索吧。</div></div></section>
+  <footer>听见 · Animal Sound Studio <span>保留来源，保留不确定性。</span></footer>
+</main><script src="/app.js" defer></script></body></html>

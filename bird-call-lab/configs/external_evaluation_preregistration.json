@@ -1,0 +1,23 @@
+{
+  "protocol": "CEB-v1.1-oracle-event-classification-v1",
+  "declared_on": "2026-10-20",
+  "status": "preregistered_before_external_evaluation",
+  "source": "https://zenodo.org/records/21821133",
+  "training_manifest_sha256": "afac6c5b8828d6d849bdb554c80033f7d8327b87dc55c12070136f50a9a50975",
+  "external_archive": "data/ceb/external/test_soundscape.tar.gz",
+  "external_archive_bytes": 489812822,
+  "external_archive_md5": "82596a26bafe944c70d8789bf7456ead",
+  "external_metadata_md5": "f572155ae41714e17b218e95d97b1ce9",
+  "maximum_events": 2000,
+  "sampling": "From rows with valid nonzero annotation intervals and an explicit canonical type, sort by SHA256 of the decimal CSV row number (header is row 1); take the first 2000. Never use species identity, class-specific counts, predictions or scores in sampling.",
+  "post_sampling_audio_checks": "Drop out-of-audio bounds, intervals shorter than 0.15s, invalid or silent waveforms; crop at most the first 5s. Do not replace dropped events. Final evaluated count may be below 2000.",
+  "overlap_policy": "Keep overlapping sound events and disclose overlap fraction; do not select easy isolated examples.",
+  "selection_barrier": "Select one model and rejection thresholds using training/validation only; record model SHA256 before external evaluation. Verify inference source hashes, encoder identity and original training manifest hash. Evaluate once.",
+  "reporting": "Report all canonical events and a separately labeled trained-species-and-type subset, including coverage and independent source-group counts. Unsupported truth remains visible.",
+  "task_boundary": "Oracle event-boundary classification; not continuous soundscape detection or translation of bird thoughts.",
+  "known_independence_limits": [
+    "Recordist and precise location identities are unavailable for external soundscapes",
+    "Audit exact parent/file/PCM identity; edited near duplicates are not excluded",
+    "Pretrained encoder exposure to recordings is unknown"
+  ]
+}

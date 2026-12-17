@@ -1,0 +1,1838 @@
+{
+  "schema_version": "affect-wave-sensitivity-protocol-v2",
+  "selection_salt": "affect-v2-sensitivity-20261016",
+  "selection": "sha256(salt|identifier) ascending within group, no labels or model outcomes",
+  "per_cat_owner_group": 10,
+  "per_dog_breed_test": 40,
+  "conditions": [
+    "gain_half",
+    "white_noise_snr25",
+    "silence_100ms_each_side"
+  ],
+  "rows": [
+    {
+      "species": "cat",
+      "audio_id": "B_TIG01_EU_FN_GIU01_201.wav",
+      "group": "owner_cat_pcm_05aea6188c84",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "d05010af2edae7ac48ecbd819282dfa55086936642e79d0693eedd67ecda4bab",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_TIG01_EU_FN_GIU01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_TIG01_EU_FN_GIU01_202.wav",
+      "group": "owner_cat_pcm_05aea6188c84",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "4131e11199c2da483bf9efa33c515f43f2a9d17ce0c2a07a0f2a16ba4bb9f74a",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_TIG01_EU_FN_GIU01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_TIG01_EU_FN_GIU01_203.wav",
+      "group": "owner_cat_pcm_05aea6188c84",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "053d1ec7b19cf53c9253ae5ed2fafa43421eca97e75c0155569d94895b74f32c",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_TIG01_EU_FN_GIU01_203.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_TIG01_EU_FN_GIU01_301.wav",
+      "group": "owner_cat_pcm_05aea6188c84",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "bd9049500b9f10d6f2055facc4d18a1d3737f563aaa68017e98b463816d73260",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_TIG01_EU_FN_GIU01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_TIG01_EU_FN_GIU01_201.wav",
+      "group": "owner_cat_pcm_05aea6188c84",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "d0ad54496fc6fa90c1b0a96173648ba51379f37e6da5d220b1bd9e8c182d68d0",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_TIG01_EU_FN_GIU01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAG01_EU_FN_FED01_301.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3afdef08bed3b0688a053367d38245d0b62b5b0122dd7c4994d244a895ae4f4c",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAG01_EU_FN_FED01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAG01_EU_FN_FED01_204.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c5cc38442e1b0f0d5546cc520e0d356f270ecbee1d72607cc83701601e4de82b",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAG01_EU_FN_FED01_204.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAG01_EU_FN_FED01_302.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c74f0778128cc43969cbfc2ed9c27b9e0e0318b97468a9657a31a198e86dcde3",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAG01_EU_FN_FED01_302.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MAG01_EU_FN_FED01_101.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c362d09ef01008868d15f86c6e006015b1fdc0cd601571cd88f2dde8ccdcd5d0",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_MAG01_EU_FN_FED01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAG01_EU_FN_FED01_202.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b91fb58598c7acd4dfadec7d4ebc45fd4c31b30ded39e8feaa70c73428db49f3",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAG01_EU_FN_FED01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAG01_EU_FN_FED01_301.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "7f0c11c5d3bffa03faa504bffade674efe11fdf070d0f8ff786669ee1b5e3428",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAG01_EU_FN_FED01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAG01_EU_FN_FED01_203.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3c7f21a89898263ce2d70f7c9908f24ba4a126bc8bdf313230dff3d1700bde63",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAG01_EU_FN_FED01_203.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAG01_EU_FN_FED01_102.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "a84fc03cc6c16e1547d8e47d566bd6d6b06b44aaebc71bf612bb007d0acdbd75",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAG01_EU_FN_FED01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAG01_EU_FN_FED01_102.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3f9657d78cacd304b96209fea8840a4c35490ead193a3d92fe9a1a3d84037374",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAG01_EU_FN_FED01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAG01_EU_FN_FED01_203.wav",
+      "group": "owner_cat_pcm_14c9ca1db685",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "24b5bd7bf2eb4693551c4fb22990eb33aa24ab73dfb6420fa041e9531450a2d1",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAG01_EU_FN_FED01_203.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_308.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "460d8bb288d5b55308494bf2b4f13b2a301fe8e2b8f5e939762f4e0f653f1551",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_308.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_214.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c59bf5e10e8195858041cff0299efacf00dc8a592e28c158c370eaee3cd16d59",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_214.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_301.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "195ad7e61d1c4c9a29e967ffe75f8e21bd8876896a99a5fd2765c1297e98e322",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_108.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "17f1b6fb860bdcd711666cdc04b3fea79a35ad2e0f707b0f5a728c3df97e8fc4",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_108.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_218.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "230e87d75f8911780f372707e46eb1fcb02527d2cfdec449307bdaeca6f9dc8c",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_218.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_404.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c0111b8800e7bbd4cde8ca80485fa7770340e70b98416106a7e4bae8f0895419",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_404.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_107.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1791f4c0c7f076dfaa82aebee529139d10267e0e27d4c30c041de778cf4c93a4",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_107.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_216.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "0cb2cdf5a6c5a6e6053bd4836b0842ba880467f1af7f99a35b0101c41cb61076",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_216.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_304.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "857244b9dac4e9f6d60c680c0927699d8f7b59b3b1232a5f0c5c09a77327d7fe",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_304.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BLE01_EU_FN_DEL01_202.wav",
+      "group": "owner_cat_pcm_379e94495a96",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "4e203932d50d43517dcfb93988ae4227eef1d001f49dec82da54b36e3d7f9b74",
+      "outer_fold": 2,
+      "class_label": "I",
+      "archive_member": "dataset/I_BLE01_EU_FN_DEL01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_LEO01_EU_MI_RIT01_102.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "beb764fc2d77aa728ca9d5ddc110e487117cd469694176ecb4c73337d9896026",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_LEO01_EU_MI_RIT01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MAT01_EU_FN_RIT01_206.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "615bc99007187ba7b412121bfe81135efabc175029729b29b34a0ef27f277971",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_MAT01_EU_FN_RIT01_206.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_LEO01_EU_MI_RIT01_104.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1579d52423f7ee5f3b75b13dd871647f15147298cd7e280db0ff7346609a3824",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_LEO01_EU_MI_RIT01_104.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAT01_EU_FN_RIT01_207.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "17a8914449dac60cd8a5a3424800aa0db0637939d03a070169f5d151f73ef16d",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAT01_EU_FN_RIT01_207.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MAT01_EU_FN_RIT01_204.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "bc6c948ce3605ae9b3e34281a79e8516c177dd520f99e18a4936b1451dfd155b",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_MAT01_EU_FN_RIT01_204.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAT01_EU_FN_RIT01_102.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "2efa6688b6de0ed44e6a193789d16c1236ba090288712a15fc906b5e3eebd7fb",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAT01_EU_FN_RIT01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAT01_EU_FN_RIT01_202.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "f1d784d39e06bb4118b7e3b44f63ece7465b26cb978c7ad3d2d3c95403a0d9b9",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAT01_EU_FN_RIT01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_LEO01_EU_MI_RIT01_105.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "f1bcf57cb9bcca404f4fcaa3193b3eea318e3587998205965e8d9d65f0b7a174",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_LEO01_EU_MI_RIT01_105.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MAT01_EU_FN_RIT01_301.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "2cd6477011560d2b0e03df1605bfdc57d2ffd57721ffec74a8fd4eace49eaaf2",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_MAT01_EU_FN_RIT01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MAT01_EU_FN_RIT01_206.wav",
+      "group": "owner_cat_pcm_3a09090c6217",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "f209f0f45a3795460bfd93e9576d1720e49fe061ecfd306f3b880020019630bf",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_MAT01_EU_FN_RIT01_206.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_IND01_EU_FN_ELI01_103.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3d4b03a1a2c1bbdcf7760f7ed09600f0f8e3bc50da738c76d4874d0ba49541f7",
+      "outer_fold": 2,
+      "class_label": "F",
+      "archive_member": "dataset/F_IND01_EU_FN_ELI01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_IND01_EU_FN_ELI01_202.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "67ac89f2e72132d602cce4df94e986ea7bf55edd165d3da9652c66821df4d3d7",
+      "outer_fold": 2,
+      "class_label": "B",
+      "archive_member": "dataset/B_IND01_EU_FN_ELI01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_IND01_EU_FN_ELI01_101.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b664e071bb1d138f0cd518df692648b7f1fad284af05f769265666f204af96ee",
+      "outer_fold": 2,
+      "class_label": "F",
+      "archive_member": "dataset/F_IND01_EU_FN_ELI01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_IND01_EU_FN_ELI01_303.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "93f51333ffdc3b7eea7c3dbc09b9b95945ea7f561aae51e8b26b7036bca2075f",
+      "outer_fold": 2,
+      "class_label": "B",
+      "archive_member": "dataset/B_IND01_EU_FN_ELI01_303.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_IND01_EU_FN_ELI01_102.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "e06b0196f69ae21ff503be8667cf773f6d8e646c3bd8c1929ee3f0a7a67b5528",
+      "outer_fold": 2,
+      "class_label": "F",
+      "archive_member": "dataset/F_IND01_EU_FN_ELI01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_IND01_EU_FN_ELI01_201.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "78d076a26dc98a0c3405d24804470acdd7bc1a8fdaa924149bfcdb3107cc224e",
+      "outer_fold": 2,
+      "class_label": "B",
+      "archive_member": "dataset/B_IND01_EU_FN_ELI01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_IND01_EU_FN_ELI01_102.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "61dc197ece8fd6619684b7e8c2f45d31286a0db5a7f9cae5938c5700d33a7e59",
+      "outer_fold": 2,
+      "class_label": "B",
+      "archive_member": "dataset/B_IND01_EU_FN_ELI01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_IND01_EU_FN_ELI01_202.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "8b6af3adc7bae1cc531b1ea89f1e97007202823aee5e5c35a39a286bf2cd44db",
+      "outer_fold": 2,
+      "class_label": "F",
+      "archive_member": "dataset/F_IND01_EU_FN_ELI01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_IND01_EU_FN_ELI01_203.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "ac3ea1939bf2333fcb18331144317b2b764e79753e7b34df0c73b766e59bcccb",
+      "outer_fold": 2,
+      "class_label": "B",
+      "archive_member": "dataset/B_IND01_EU_FN_ELI01_203.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_IND01_EU_FN_ELI01_302.wav",
+      "group": "owner_cat_pcm_5b2d5de64cb3",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "7287cfd149a2a39031b1be5dd6e821f4d1085560afd2c92f131a098bb3b8c1e1",
+      "outer_fold": 2,
+      "class_label": "F",
+      "archive_member": "dataset/F_IND01_EU_FN_ELI01_302.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_112.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "aa48a143d3e23f75362e2e9dd6589945cf0312d72fe33d08d0a4efa5696db0ad",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_112.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_115.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "e35114de1cbbb34dc13aca3fed4f0a62f10a9a4e74d87873f776db16954af000",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_115.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_106.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c31191c702cfd77909ffd8b900c962947ebc86aa611a1445ac0bd5003b95defa",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_106.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_119.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b8d317670f2a5ed1610102dc696c2bc4c65b8c39661e1f5cfdc900370d2f8881",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_119.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_102.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "44fc7c92616b250254aa314e2bbd684b90e656605a1bd3ab6640ee253e0cf8f8",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_117.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1e7b32b5eb0e6ebb813134c686a0832f118fe3b4b7abe35853a37ca47f281cfb",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_117.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_103.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "ff660e1142863eb43b8d976ef5523aff602e2cfb0a6ac2c4b2262fa7d4e5ca25",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_114.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c73b57ba33405ac8ec53d663604fd9b2c8d4251c752c39aa7211fe092c7c05df",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_114.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_105.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "4c8d94682b6b03ddf343e9c13a674b6f1ef7d6f64415c12680ba15d206572763",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_105.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CLE01_EU_FN_FER01_110.wav",
+      "group": "owner_cat_pcm_89512d184bc5",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "7f9b1892e4e313bd5c988254163170b875190ae81b1fb38acadddb151b38b588",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_CLE01_EU_FN_FER01_110.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CAN01_EU_FN_GIA01_103.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "705ee073a7dabeb6206aecffb3d087274d2cb65e58c201003cf207b7f698d98f",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_CAN01_EU_FN_GIA01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CAN01_EU_FN_GIA01_212.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "6bfe58582eb3ed24743fac83ee0cf95ae1118b6558ff77873f9240e11b46941a",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_CAN01_EU_FN_GIA01_212.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_309.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1b356f1a641572ab72ece10159086e5bb589d877a1d8692ab40d45c7d776e4f6",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_309.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CAN01_EU_FN_GIA01_306.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "8a9dd38311c6d56812e3fc0596935450442e78b59f734e79327f51f66b25fc0b",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_CAN01_EU_FN_GIA01_306.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_205.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "63fb27902ec48cd90cc6f76fc96f2bcab2a3c0556d4ec1b3587c7d108cedeabf",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_205.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_202.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "11732fd0cfa7feabd4ebaae6b424749a7a9033735f1bab667cdb85d3406a2342",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_303.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "6f47f26745dddb58594ae636908b689bc54eab3c3d77b9ee824e62391c840d20",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_303.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_305.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "5fc917c6562465a93b910a8930d306e0fdc6a44cc10826da9e63eadcb2529fa4",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_305.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_CAN01_EU_FN_GIA01_302.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "d0065f8c1ecb7c87c6de143a65ba65d380a81ebb09332e1562a5f358bb62e51e",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_CAN01_EU_FN_GIA01_302.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_CAN01_EU_FN_GIA01_307.wav",
+      "group": "owner_cat_pcm_bcf1b3b3c80a",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "2f56530f3aaf334dd1bc31396aca65b6441d3cc197e178ee554d0360cf893f3f",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_CAN01_EU_FN_GIA01_307.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_205.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1d353a1ac1db3674ea3dbdaecf144c13868671adac932620e1ed777363686866",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_205.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_305.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "bf340838b2a7a7490c6e43267848d6d92cf1995d056de61d9c0ddc55ef2ba082",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_305.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_SPI01_EU_MN_NAI01_101.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "50b885e88e2c69f451a5132948b969542c0a28f0978b8c292c9f955c1f495f4e",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_SPI01_EU_MN_NAI01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_SPI01_EU_MN_NAI01_102.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3c085791c4dc347cbe8274ce0a2f51f0ac649bcca341bef35242bed450724aaa",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_SPI01_EU_MN_NAI01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_302.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "c9f6954349cfde455c1a1cb1cc9f409582ba525513359ea5d30d6bcbd14a88dc",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_302.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_SPI01_EU_MN_NAI01_103.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "72b5469be064fc794f573691d224b7667b64b4272747b434a2f8f5d987dee799",
+      "outer_fold": 3,
+      "class_label": "F",
+      "archive_member": "dataset/F_SPI01_EU_MN_NAI01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_202.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "4af6a73ea96dbe2f5b9b6bdfa59c7dd10e24f89cd2b1871193a9feb90a35f0a9",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_SPI01_EU_MN_NAI01_103.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "1384388260a092aae6ae4878584e4f79b09222616cdf372d732762392f723313",
+      "outer_fold": 3,
+      "class_label": "B",
+      "archive_member": "dataset/B_SPI01_EU_MN_NAI01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_103.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "6130fb35826675144e5792f46de7249e4dec84791b1095fa7011712440105b8b",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_SPI01_EU_MN_NAI01_102.wav",
+      "group": "owner_cat_pcm_c67cb3e5190c",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b7967559d4916ee857c26dd2ad6ac40d5b902eb1cd1a68e9510c0909bdaebbcc",
+      "outer_fold": 3,
+      "class_label": "I",
+      "archive_member": "dataset/I_SPI01_EU_MN_NAI01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_BAC01_MC_MN_SIM01_304.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "ec353cc884eae1fd9b96f85c6ba559dbf36f0a174aeb35a957801c36ba243c34",
+      "outer_fold": 0,
+      "class_label": "F",
+      "archive_member": "dataset/F_BAC01_MC_MN_SIM01_304.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BRA01_MC_MN_SIM01_301.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "25f8fed4b0cdb02304e345f524c43e27f705560247b0f8e258d635f0c6c0fc1b",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_BRA01_MC_MN_SIM01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_DAK01_MC_FN_SIM01_102.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b98d2769a2ee5f9ec2d710eada2bdd3837834c68e7f34ed54a63e0434aa32d28",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_DAK01_MC_FN_SIM01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_DAK01_MC_FN_SIM01_302.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "9142570c15f5c502abb625f481ec31643586e79cd3bcc611591159b57807546a",
+      "outer_fold": 0,
+      "class_label": "B",
+      "archive_member": "dataset/B_DAK01_MC_FN_SIM01_302.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_DAK01_MC_FN_SIM01_107.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "8ae5b6c0806b9e236cd3439d7fc3cb80ff15950fc9303a599db011a7ace44020",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_DAK01_MC_FN_SIM01_107.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_WHO01_MC_FI_SIM01_301.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "796b3911983ccd244661f3482410634937560e8cb18a28beb9e5d3b274c12809",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_WHO01_MC_FI_SIM01_301.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_BRI01_MC_FI_SIM01_202.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "aa8c3f4d7ad25be09124db71164df6675443a3f590e0956125fbfeea0889f2cf",
+      "outer_fold": 0,
+      "class_label": "F",
+      "archive_member": "dataset/F_BRI01_MC_FI_SIM01_202.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_BAC01_MC_MN_SIM01_105.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "5bbb0626d9a2618eb7f25e97cb6f115be0785e8e4d43dfa17ca7302aeb212034",
+      "outer_fold": 0,
+      "class_label": "F",
+      "archive_member": "dataset/F_BAC01_MC_MN_SIM01_105.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_BRA01_MC_MN_SIM01_305.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "55aecaf3683876c64b0cb7ce37c5e57d212fc0f7dc124cd3b56361cffb856d7d",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_BRA01_MC_MN_SIM01_305.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_DAK01_MC_FN_SIM01_114.wav",
+      "group": "owner_cat_pcm_d54bc499a4d6",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "b23d29bc462680a60eae6476edd8fae31e9aaf9e1377433bd64a605ff5c8e8bf",
+      "outer_fold": 0,
+      "class_label": "I",
+      "archive_member": "dataset/I_DAK01_MC_FN_SIM01_114.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_REG01_EU_FN_GIO01_101.wav",
+      "group": "owner_cat_pcm_ea2d90408162",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "ea3ef64ed88ce64f34454a872250a483f6bfc830a2c1514d3f7cf9add5b3a8ac",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_REG01_EU_FN_GIO01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_REG01_EU_FN_GIO01_102.wav",
+      "group": "owner_cat_pcm_ea2d90408162",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "02e41d1f92b94b96455ad8090465ce2cb77ca1863e7f0903042124ecd27de49b",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_REG01_EU_FN_GIO01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_REG01_EU_FN_GIO01_201.wav",
+      "group": "owner_cat_pcm_ea2d90408162",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "7e8ed127174bf3bc7a0f70c7a0ea176edb318edfa32cfe300c6fbb4f3e836b12",
+      "outer_fold": 4,
+      "class_label": "F",
+      "archive_member": "dataset/F_REG01_EU_FN_GIO01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_REG01_EU_FN_GIO01_201.wav",
+      "group": "owner_cat_pcm_ea2d90408162",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "5ebde71c81169afe024a1238ddd8d1f6406675fd125f8d86c8e8d6e2af85bfe9",
+      "outer_fold": 4,
+      "class_label": "I",
+      "archive_member": "dataset/I_REG01_EU_FN_GIO01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_REG01_EU_FN_GIO01_201.wav",
+      "group": "owner_cat_pcm_ea2d90408162",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "bb25531a789271e62af4cacf27988d49cdb7b0599a921b996ca3621fba5f849d",
+      "outer_fold": 4,
+      "class_label": "B",
+      "archive_member": "dataset/B_REG01_EU_FN_GIO01_201.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MIN01_EU_FN_BEN01_104.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "11e7271767fc87554beb6e22d259522a3c2f143fefe2f17528ef41383d4fc7ca",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_MIN01_EU_FN_BEN01_104.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MIN01_EU_FN_BEN01_101.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "ed7ee34784cb24e3ddf17b278d667e3f50674d2a8ab496adb58030c08e6fc461",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_MIN01_EU_FN_BEN01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MIN01_EU_FN_BEN01_102.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "3bbcb867c419bb12aeae79d2327ac91f28e6a90b32cc416ab21b6a59337352be",
+      "outer_fold": 1,
+      "class_label": "F",
+      "archive_member": "dataset/F_MIN01_EU_FN_BEN01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MIN01_EU_FN_BEN01_106.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "4208a656ae8caeef7eb67afe36f0edd6f136c1568a5428024cda7c370dac877b",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_MIN01_EU_FN_BEN01_106.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MIN01_EU_FN_BEN01_103.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "8f4befbb0f8640ad37a1388d7935a2a4d28566c5010fe410e2f4ed08182e351c",
+      "outer_fold": 1,
+      "class_label": "F",
+      "archive_member": "dataset/F_MIN01_EU_FN_BEN01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MIN01_EU_FN_BEN01_103.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "cdd23a73d2ee8dcffbd5b3364cd85e4733a777f59d66f51d0d1f05224bf34416",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_MIN01_EU_FN_BEN01_103.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "F_MIN01_EU_FN_BEN01_101.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "eb99b8f849b1c86e0cb1924b4a96cea4e6cfcc89865a6b17ed7cdce9e5ddc1bd",
+      "outer_fold": 1,
+      "class_label": "F",
+      "archive_member": "dataset/F_MIN01_EU_FN_BEN01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MIN01_EU_FN_BEN01_102.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "22b851c72b6c54129ce34e8de3cd0c6336a279f9e94da2f9dc66d3a793ae5f60",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_MIN01_EU_FN_BEN01_102.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "I_MIN01_EU_FN_BEN01_101.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "0fc49423161dfbfd0b569afc1256f1c703991ea91bf0e2e8c86d939224d52b41",
+      "outer_fold": 1,
+      "class_label": "I",
+      "archive_member": "dataset/I_MIN01_EU_FN_BEN01_101.wav"
+    },
+    {
+      "species": "cat",
+      "audio_id": "B_MIN01_EU_FN_BEN01_102.wav",
+      "group": "owner_cat_pcm_fdf04394669f",
+      "path": "data\\catmeows_research\\dataset.zip",
+      "file_sha256": "e9298dd24ac9915ae9274d42f592ccff7d87e5f073fd35c91229cbccea35882c",
+      "outer_fold": 1,
+      "class_label": "B",
+      "archive_member": "dataset/B_MIN01_EU_FN_BEN01_102.wav"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00001",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00001.wav",
+      "file_sha256": "6472f889877b31ef9d3d75ee7d268f8c4b1c50266fdd02d0a1c2bab13c98704c",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00072",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00072.wav",
+      "file_sha256": "6afbc3ac3a90e914633e3f2ceb18f36a116d6dc9d27d2490f5cbbcbf6e60d2a2",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00052",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00052.wav",
+      "file_sha256": "58ae974d16bb1610c71cbd9b2a9d13cc2a9cb192540997d243cdeafcf7ca4906",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00046",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00046.wav",
+      "file_sha256": "8292115533f80d43a7f0de5d5d658b6e0bf4720ed1521be5bca98fc3d019d520",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00051",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00051.wav",
+      "file_sha256": "56e8186f8a7ad717cff4b4f18171b301ad383fe70fb26bfd214f26fb31727601",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00009",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00009.wav",
+      "file_sha256": "c86ddfc287466d3b688208debc3b33256749823a310a275ff207ea615c5027b7",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00088",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00088.wav",
+      "file_sha256": "d5435f0587be0047f7fd49405178ce37dc56a13ced44dfdb89faf0b1cff151bc",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00037",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00037.wav",
+      "file_sha256": "1c295c818ec3e2995cdf2438456ba21882c3c92aca740d9c1280f4bb5512ef23",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00066",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00066.wav",
+      "file_sha256": "200242bf32ea7f64509e830d6033a35a116af308e4d3777603bb9284136db5d5",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00058",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00058.wav",
+      "file_sha256": "f5f1918f807c95e9ca403721aed15522a022ca4f188776cfdc105d3849b5a3e2",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00030",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00030.wav",
+      "file_sha256": "529640b598168337908191a2cb7c90861a3903827d565b3af9c66893e83b493b",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00064",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00064.wav",
+      "file_sha256": "b3823ade43efddabe9dfe8417716cd1b164ca38bfc0b726fda8d03853afb3f84",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00070",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00070.wav",
+      "file_sha256": "968c3076dcbb6dc970c7287e71af23b40456252670c15e1049e06336ee9d9cfb",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00050",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00050.wav",
+      "file_sha256": "a49c436e00fc4a61c0ee42eb32f4b3c2f1ec5f6fe7951e34e46c7f2fa19f8bcb",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00045",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00045.wav",
+      "file_sha256": "009185466b4cb1918382d7bb056ce48283c2d67a9b2873232a4e68908ad7e3e0",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00039",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00039.wav",
+      "file_sha256": "e28667beae9ee19b27b4b637e50b0bf53c3dfde3487f5c6628d8b04d0dc3e986",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00090",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00090.wav",
+      "file_sha256": "43df2ec3c33bbd5cd2ba541b6a2f76e2b23a564c8a0b8ec0a1d61bc8d03dbdcc",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00019",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00019.wav",
+      "file_sha256": "5b88c709087e3320022c89ebcdd34fab41308413f78139eca13294f692a7dadb",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00040",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00040.wav",
+      "file_sha256": "97c8acc9af5907fc172b6b1fb74e738db44dd35abaeb2003a18512aa226aafee",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00089",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00089.wav",
+      "file_sha256": "95a6f6fdf6b2014867a4966a7c2a5ffd3a1bf723f56bb198294c1830d956d1e3",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00078",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00078.wav",
+      "file_sha256": "5678c410aad1840347dca041311b714bb43a531563cb444182a6c0b87ec77d56",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00038",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00038.wav",
+      "file_sha256": "f4fd75df543377cf4247c47f8767d9148dee278e6faf9aca0e052475d781a043",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00005",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00005.wav",
+      "file_sha256": "1461468dc4f4b486961e5635e498a0824f013e631e2f79cb50720885ba734c96",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00020",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00020.wav",
+      "file_sha256": "f7c5ae68c94ba9f11d3412f2006c03fe4a3b876a4317dbd6751ce98bae4fd993",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00004",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00004.wav",
+      "file_sha256": "e11e21c00f9333cf8155c5e616efea54398109a3f1fb509f5f421bf7bd811ffc",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00095",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00095.wav",
+      "file_sha256": "d0af060c94144c421bf5a17f9db96adfe37a0d1aad8b760d57b67671b23b8532",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00071",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00071.wav",
+      "file_sha256": "bd4cff357f5db6c95898f79789569ca93b3115a6c5f7375dbf050faedefa822d",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00025",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00025.wav",
+      "file_sha256": "8dc15a053616ec8f159a42c594a52ac674f2676f5dea9755b6992e9ba02f0f82",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00084",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00084.wav",
+      "file_sha256": "425bbee87c7ac42be5c2b719d9a0ad8decfdba035386d6d6c816c3afb5e55ade",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00031",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00031.wav",
+      "file_sha256": "72e421e2c71806c6fbeb71e32b1a4d78983550c73cb9aed8de424fdaf22c760f",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00041",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00041.wav",
+      "file_sha256": "49b25218044ae68f284e714813ffc65a1716c6c41b5fceef613d21b3aaa64ba5",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00086",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00086.wav",
+      "file_sha256": "c28573043af97eda22fd9759d96c8b06f94d1ddd76e95221c9d0c498c6c06c6c",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00067",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00067.wav",
+      "file_sha256": "cece5b9856f4e359bf0c684f40c9a18f26e35f1a020ab49736912320c51fbd16",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00014",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00014.wav",
+      "file_sha256": "f66dcbcda63c81ddbd5ecf2214026277ffa7f4ca286cb64da425da85d05b2910",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00080",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00080.wav",
+      "file_sha256": "c01ca7b4507cd5da80dcb4606452be6db5cbea0edb20a0493de511a7d82567fe",
+      "breed": "husky",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00042",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00042.wav",
+      "file_sha256": "dda808fb9e82a8643918b6aa93c73b25a8b7d5cb926bb80feedf0ecae3319ab3",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00016",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00016.wav",
+      "file_sha256": "b0bf06fab3e179c0d6b4042ca6f91b28fd4a470a89ec9a8c439f45ebdb5af1be",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00006",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00006.wav",
+      "file_sha256": "804688d08f18968ff2f0354ba765e02e5b70f5bf7dfa89f77a96bf161b73c79d",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00055",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00055.wav",
+      "file_sha256": "2de5934c23bf9b2e941af9a749804d7b1026a3554f50f80b28b53d7abfe796da",
+      "breed": "husky",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "husky_test_00032",
+      "group": "husky",
+      "path": "data\\emotionalcanines_research\\husky\\test\\husky_test_00032.wav",
+      "file_sha256": "f506bffc4d664f03bd675293b4dd83ddbf0acc3125f7169c6faaeeaa9d84fcae",
+      "breed": "husky",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00062",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00062.wav",
+      "file_sha256": "dd99fb6a45a7c208833de49a40374f79ea3dc19ec1cc719bc92558fa93089f30",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00058",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00058.wav",
+      "file_sha256": "78ec4202b296de5569cefc0b211b114699572f8315e3ee5074fe6fec3f220e01",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00038",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00038.wav",
+      "file_sha256": "6ce4163b8c5cb08ded534962108b9324f9e2d443077a66ccb225f191246e2b5d",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00096",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00096.wav",
+      "file_sha256": "db81627dd99425e6e9c5c7f4f2a17bc3c7ebde37fd9119aa0f49e97f43a20c1e",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00095",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00095.wav",
+      "file_sha256": "493fe9f23cdc3e0f125f4f994bd6a73460f8af788d5f7613391d79331e0293ea",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00066",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00066.wav",
+      "file_sha256": "a85307a678870a676fa098315fa97e47fb02830c056e2c183f87d7e5fa5fba6f",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00001",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00001.wav",
+      "file_sha256": "db3e414ea5b41d1fd0975814d6e5743ba080cb29a6619b03f2d8352cb978ab84",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00080",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00080.wav",
+      "file_sha256": "5255a2844a86c5f25aada074ecf34c5314cc902a8d2fadd58c1ba589c727db26",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00061",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00061.wav",
+      "file_sha256": "e224eed2714bb49f9053f20a475ceffe68818525935538f6e3942edd2072fd53",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00013",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00013.wav",
+      "file_sha256": "030c2b86b2740b71606461373027c187fc6340cb7eca387935503c2833fead9f",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00007",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00007.wav",
+      "file_sha256": "99c926ead71c14260a377e19504e81488d404516efc1e257face37e79dd5163e",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00069",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00069.wav",
+      "file_sha256": "d3dfd7acd719d8ec2c98563b080619ba7118a99c8a41f4b6a1d6f638de4a5ae6",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00045",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00045.wav",
+      "file_sha256": "43ef296efb5f66677c8dc3a4792909735c64e49ec8046ed50f31c42674155e97",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00032",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00032.wav",
+      "file_sha256": "93c6ccf7a8fd0bd33033545d93568f7bbf8aaa1f89fbe84a713ae050697895d8",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00087",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00087.wav",
+      "file_sha256": "4c0173f87041e644cace3dfdfcb8332cfe9cf3b57aa95ba79ab2bef0f13aae82",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00031",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00031.wav",
+      "file_sha256": "92ca1bb31fe7d7fc7a7b9da1273175cc3b253b5893d1acabd7d9eef75a4382d3",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00051",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00051.wav",
+      "file_sha256": "abcd75eac9105be491713b0c83846dcad9af2e9fd651acaf56bf33c499e3b548",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00020",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00020.wav",
+      "file_sha256": "a50b2b033b0560571cea077ccf4a08e6410e6bd4ac2554a4dec7af5a0fca5df9",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00079",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00079.wav",
+      "file_sha256": "c7db8019486039da2297a46f43c1cab9b8f99cc72d8f2c60be7123beddc6fc99",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00005",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00005.wav",
+      "file_sha256": "b73e19bd9eb1d37544eda5e7349c4b6997d8e22304894c58a786af0405d3061b",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00074",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00074.wav",
+      "file_sha256": "4f8d10d1a7317972b86a7e06711aeb710fb5cac3d04a332f77325d80e6ac6719",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00003",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00003.wav",
+      "file_sha256": "403d174b0bd8cb0651e09d7470300f31ca7946196a57e4564eb2e913aaa9dfc2",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00037",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00037.wav",
+      "file_sha256": "1d0f03ee41cbd84a49db2e079cbbac37eaf109bf816ec23a142627705667c14d",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00018",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00018.wav",
+      "file_sha256": "bda0da0f6bc2025ec0f279a5465f7a7bd9c4c92c25c0b0f04d97c8451dd379d5",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00082",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00082.wav",
+      "file_sha256": "275ece567f15bf03bbc6275a2734e6123a327ca7cc63015368430acb1c1cb829",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00073",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00073.wav",
+      "file_sha256": "e01679e79d22059b04548f7a018907c222e012b102a12fc0df367155b2d63fcb",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00054",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00054.wav",
+      "file_sha256": "4116c024661305e41c37c48a0369f260099a9284d2d38963b4cef67434045526",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00024",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00024.wav",
+      "file_sha256": "22296054b291449ce46189625d5e9e31873b65e0922f7f5085ed7b36fd81795e",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00098",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00098.wav",
+      "file_sha256": "c8119fb55d91f8459542964ee00dcfd05642586517fe8250c179d0e8b35a9ff4",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00068",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00068.wav",
+      "file_sha256": "b40e802972ff60762a398e87a807e9f1151347e1e50499237e21c17f94d56812",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00029",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00029.wav",
+      "file_sha256": "bfecc3b3963ebc37ef6339fc68dfa77fe3d14cc32f6a7d200a3dd653d8e333c1",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00035",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00035.wav",
+      "file_sha256": "3d6769d06a19559fc89ff597278b64b124f14c98daadf32bb5ee228cb6aaf7c9",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00016",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00016.wav",
+      "file_sha256": "24f7ea2d53e0d46b7fdb3025367a3b7faea602ee41a48412a372a671261140c0",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00049",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00049.wav",
+      "file_sha256": "62c04d084be2c5e2d09ed0063049df901e2f137bfeeed1a4f898f33a3d530343",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00009",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00009.wav",
+      "file_sha256": "458c87094bf93349e3d7e6a53b7e7a0733a938802e24b90bfa1adcaa368e872c",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00022",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00022.wav",
+      "file_sha256": "a65b5ad879f0f767e49b49f3de45c8de95655725124e8f6865c2c633124914d4",
+      "breed": "shiba",
+      "arousal": "Low",
+      "valence": "Neutral"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00072",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00072.wav",
+      "file_sha256": "c4695af87e97012fcc63f415e1f276d5f026215de00a8065f2ce439e740565b0",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00034",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00034.wav",
+      "file_sha256": "f4585ac182edbd58f3f0cbcfdf6a11c89ec15e8a95ef96cdb6ba983c7240b4d3",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Negative"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00092",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00092.wav",
+      "file_sha256": "f4b7a6f7f8a69bd4991a77666c09484b4b056538f27eec0b896e5ca0631f5e47",
+      "breed": "shiba",
+      "arousal": "High",
+      "valence": "Positive"
+    },
+    {
+      "species": "dog",
+      "audio_id": "shiba_test_00047",
+      "group": "shiba",
+      "path": "data\\emotionalcanines_research\\shiba\\test\\shiba_test_00047.wav",
+      "file_sha256": "11113bfcf2d037943be3c6ee0248d81437fa30a7664da72f0ed5da93082caf4f",
+      "breed": "shiba",
+      "arousal": "Medium",
+      "valence": "Neutral"
+    }
+  ],
+  "counts": {
+    "cat": 100,
+    "dog": 80,
+    "cat_groups": 11
+  },
+  "source_sha256": {
+    "cat_protocol": "c7dfdbed94fcffe27c417185bca640a137688933ee39fc789dece3ca5dc8cf24",
+    "cat_manifest": "10b2eabb0ae28753c035c0ec387f95c1df3cf6b44a22a9881e7666aee21445c8",
+    "dog_manifest": "20a35721d2af8d4cc2127deef60ad87876106741b4e6a70f51bc753878591917"
+  },
+  "policy": {
+    "fit_or_select_on_perturbations": false,
+    "replace_failed_sample": false,
+    "failures": "report explicitly; never remove from declared denominator",
+    "cat_primary_weighting": "owner equal, also clip equal",
+    "dog_weighting": "breed and task separately, clip equal; identities unknown",
+    "claims": "sensitivity to three fixed digital transforms on a fixed subset only",
+    "gain": 0.5,
+    "noise_snr_db": 25,
+    "silence_seconds_each_side": 0.1,
+    "test_status": "previously viewed development comparison; no new external validation"
+  },
+  "frozen_at_utc": "2026-10-16T03:58:38.373294+00:00",
+  "content_sha256": "e00bc4ab2c7253cb12f4920e4b1a9f124782f9e817ae36af4082dc967a1e34f8"
+}

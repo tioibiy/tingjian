@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听见鸟鸣 · 稀有鸣叫核听</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f4ec;color:#1b352f;max-width:980px;padding:26px 16px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1,h2,p{margin:5px 0 11px}h1{font-size:28px}h2{font-size:23px}header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small,.muted,footer{font-size:14px;color:#47655c}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b2c4b8;padding:7px 11px;border-radius:8px;max-width:100%}button,select,summary{cursor:pointer}button:hover{border-color:#105849}button:disabled{opacity:.45;cursor:default}.solid{background:#155c4c;color:white}button[aria-pressed=true]{background:#cae7ce;border-color:#397850}article,details{margin:16px 0;padding:20px 24px;background:white;border:1px solid #d9ded4;border-radius:16px}article .bar{margin:12px 0}audio{width:100%;margin:8px 0}input[type=number]{width:88px}#note{flex:1;min-width:185px}.spacer{flex:1}#queue{flex:1;min-width:192px}#status{color:#8d3a17}a{color:#155c4c}hr{border:0;border-top:1px solid #d9ded4;margin:18px 0}summary{font-weight:600}details audio{height:36px}footer{margin:20px 0}#badge{display:inline-block;color:#8a451d;background:#fff1da;padding:2px 9px;border-radius:5px}#coverage{margin-bottom:18px}@media(max-width:580px){article,details{padding:14px}h1{font-size:24px}button,select,input{font-size:14px}}
+</style>
+<header><h1>稀有鸣叫核听</h1><div class="bar"><span id="progress"></span><button id="download" class="solid">导出审核记录</button></div></header>
+<p id="coverage" class="muted"></p>
+<nav class="bar">
+<select id="group" aria-label="筛选来源"><option value="all">全部来源</option><option value="first">每段原录音首条</option></select>
+<select id="species" aria-label="筛选鸟种"><option value="">全部鸟种</option></select>
+<select id="queue" aria-label="选择片段"></select>
+</nav>
+<article>
+<span id="badge"></span>
+<h2 id="title"></h2>
+<div id="source" class="muted"></div>
+<audio id="player" controls preload="metadata"></audio>
+<div class="bar">
+<label>起点 <input id="begin" type="number" step=".01" min="0"></label><button id="markA">取当前起点</button>
+<label>终点 <input id="end" type="number" step=".01" min="0"></label><button id="markB">取当前终点</button>
+<button id="segment">播放选区</button></div>
+<p class="muted">在录音进度条上定位，用秒数微调边界。试听版统一调整增益，选区时间相对片段开头。</p>
+<hr>
+<label class="bar">核听笔记 <input id="note" maxlength="500" placeholder="例如 1.3 秒处出现另一只鸟的声音"></label>
+<div class="bar" id="choices"><button data-vote="match">符合提示</button><button data-vote="uncertain">存疑</button><button data-vote="reject">排除</button><button data-vote="">撤销判断</button></div>
+<div id="status" role="status"></div>
+<div class="bar"><button id="prev">上一条</button><span class="spacer"></span><button id="todo">下一条待核听</button><button id="next" class="solid">下一条</button></div>
+<small>判断随点击保存，调整选区或笔记会同步更新。请在关闭页面前导出记录。导出文件仅收录已作判断的条目，训练标签保持原样。</small>
+</article>
+<details><summary>XC 强标注参考片段</summary><p class="muted">下列示例使用原音，播放音量可能与试听版有差异。每种鸣叫的参考片段各来自一段录音。</p><div id="refs"></div></details>
+<footer>声景来自 <a href="https://zenodo.org/records/21821133">CEB v1.1</a> 项目组，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用。试听文件经过裁剪与增益调整。匿名项目可含多段原录音，个体和录音者身份未知。<a href="audit.json">查看筛选记录</a></footer>
+<script>
+"use strict";
+const {queue,refs,audit,kinds}=/*DATA*/;
+function review(item,decision,begin,end,note){
+  if(!["match","uncertain","reject"].includes(decision)||!Number.isFinite(begin)||!Number.isFinite(end)||begin<0||end>item.duration||end<=begin)throw Error("请将起点和终点设在片段范围内，并让终点晚于起点。");
+  return {...item,decision,begin,end,parent_begin:+(item.start_seconds+begin).toFixed(6),
+    parent_end:+(item.start_seconds+end).toFixed(6),note,reviewed_at:new Date().toISOString()};
+}
+function payload(votes){
+  return {schema:"birdcall-human-review-v1",usage:"review_only",inputs:audit.inputs,queue_sha256:audit.queue_sha256,
+    exported_at:new Date().toISOString(),reviews:queue.filter(x=>Object.hasOwn(votes,x.id)).map(x=>votes[x.id])};
+}
+const $=id=>document.getElementById(id), player=$("player"), list=$("queue"), key="rare-review:"+audit.queue_sha256;
+let votes={}, items=[], current, timer;
+try{votes=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+const summary=audit.selected, projects=Object.entries(summary.projects).map(([name,n])=>name+" 共 "+n+" 条");
+$("coverage").textContent="从 "+audit.weak.clips+" 个候选窗中保留 "+summary.clips+" 条，按鸟种轮换，前 "+summary.parents+" 条各来自一段原录音。"+projects.join("，")+"。兴奋类的 "+summary.by_type["excitement call"].clips+" 条均来自 TR020 的 3 段红交嘴雀录音。";
+for(const p of Object.keys(summary.projects))$("group").add(new Option(p,p));
+for(const sp of Object.keys(summary.by_species)){
+  let m=summary.by_species[sp];
+  $("species").add(new Option(queue.find(x=>x.species===sp).name+" · "+m.clips+" 条 / "+m.parents+" 段原录音",sp));
+}
+for(const ref of refs){
+  const line=document.createElement("div"), source=document.createElement("a"), license=document.createElement("a"), audio=document.createElement("audio");
+  source.href=ref.url; source.textContent=ref.parent_id+" · "+ref.recorder;
+  license.href=ref.license;license.textContent="使用许可";
+  audio.controls=true;audio.preload="none";audio.src=ref.preview;
+  line.append(ref.name+" · "+kinds[ref.hint]+" · ",source," · ",license,audio);
+  $("refs").append(line);
+}
+document.addEventListener("play",e=>{for(const a of document.querySelectorAll("audio"))if(a!==e.target)a.pause()},true);
+function refresh(){
+  $("progress").textContent="已核听 "+Object.keys(votes).length+" / "+queue.length;
+  for(let i=0;i<items.length;i++){
+    const x=items[i];
+    list.options[i].textContent=(votes[x.id]?"✓ ":"")+(i+1)+" / "+items.length+" · "+x.name+" · "+x.source_group+" · "+x.id.split("ann").pop();
+  }
+  document.querySelectorAll("[data-vote]").forEach(b=>b.setAttribute("aria-pressed",!!b.dataset.vote&&votes[current.id]?.decision===b.dataset.vote));
+  $("prev").disabled=list.selectedIndex<=0;$("next").disabled=list.selectedIndex===items.length-1;
+  $("todo").disabled=items.every(x=>votes[x.id]);
+  $("download").disabled=!Object.keys(votes).length;
+}
+function openItem(i){
+  clearInterval(timer);player.pause();list.selectedIndex=i;current=items[i];
+  const v=votes[current.id];
+  $("badge").textContent="弱标注提示 · "+kinds[current.hint];
+  $("title").textContent=current.name+" · "+current.species;
+  $("source").textContent=current.parent_id+" ｜ 原录音 "+current.start_seconds+" 至 "+current.end_seconds+" 秒 ｜ "+current.id+" ｜ 增益 "+current.gain_db.toFixed(1)+" dB";
+  $("status").textContent="";player.src=current.preview;
+  $("begin").value=v?.begin??0;$("end").value=v?.end??current.duration;$("note").value=v?.note??"";
+  refresh();
+}
+function filter(){
+  const g=$("group").value, sp=$("species").value;
+  const selected=x=>g==="all"||(g==="first"&&x.first_parent)||g===x.source_group;
+  const group=queue.filter(selected);
+  for(const opt of $("species").options)opt.disabled=!!opt.value&&!group.some(x=>x.species===opt.value);
+  if(!group.some(x=>x.species===sp))$("species").value="";
+  items=group.filter(x=>!$("species").value||x.species===$("species").value);
+  list.replaceChildren(...items.map(x=>new Option("",x.id)));
+  openItem(Math.max(0,items.findIndex(x=>!votes[x.id])));
+}
+function save(decision){
+  try{
+    if(decision)votes[current.id]=review(current,decision,$("begin").valueAsNumber,$("end").valueAsNumber,$("note").value);
+    else delete votes[current.id];
+  }catch(e){$("status").textContent=e.message;return}
+  refresh();
+  try{localStorage.setItem(key,JSON.stringify(votes));$("status").textContent=decision?"已保存在此浏览器。":"已撤销。"}
+  catch{$("status").textContent="本次记录暂存在当前页面，请及时导出。"}
+}
+function edit(){if(votes[current.id])save(votes[current.id].decision)}
+for(const id of ["begin","end","note"])$(id).oninput=edit;
+for(const [button,field] of [["markA","begin"],["markB","end"]])$(button).onclick=()=>{$(field).value=player.currentTime.toFixed(2);edit()};
+$("segment").onclick=async()=>{
+  try{
+    const v=review(current,"uncertain",$("begin").valueAsNumber,$("end").valueAsNumber,"");
+    clearInterval(timer);player.currentTime=v.begin;await player.play();
+    timer=setInterval(()=>{if(player.currentTime>=v.end||player.paused){clearInterval(timer);player.pause()}},20);
+  }catch(e){$("status").textContent=e.message}
+};
+player.onerror=()=>{$("status").textContent="音频加载失败，请将 audio 文件夹与页面放在一起。"};
+document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>save(b.dataset.vote));
+list.onchange=()=>openItem(list.selectedIndex);
+$("group").onchange=$("species").onchange=filter;
+$("prev").onclick=()=>openItem(list.selectedIndex-1);
+$("next").onclick=()=>openItem(list.selectedIndex+1);
+$("todo").onclick=()=>{
+  for(let d=1;d<=items.length;d++){
+    const i=(list.selectedIndex+d)%items.length;
+    if(!votes[items[i].id])return openItem(i);
+  }
+};
+$("download").onclick=()=>{
+  const file=new Blob([JSON.stringify(payload(votes),null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="rare_call_reviews.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+filter();
+</script>
+</html>

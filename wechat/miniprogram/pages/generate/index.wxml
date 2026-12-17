@@ -1,0 +1,183 @@
+<view class="page generator">
+  <view class="hero">
+    <view class="eyebrow">声音工作台</view>
+    <view class="title">{{tab===0 ? '生成声音' : tabs[tab]}}</view>
+    <view class="subtitle">{{tab===0 ? '选一个场景，听听它的叫声。' : tab===1 ? '按种子查找同一条件下的声音。' : '固定条件与种子，切换版本试听。'}}</view>
+  </view>
+  <view class="segments">
+    <view wx:for="{{tabs}}" wx:key="*this" class="segment {{index===tab?'chosen':''}}" data-index="{{index}}" bindtap="tabChange">{{item}}</view>
+  </view>
+  <view wx:if="{{error || offline}}" class="card">
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view wx:if="{{offline}}" class="hint">生成新声音由电脑运行模型。你可以先听下方的生成样例，或到互动页听猫狗实录。</view>
+    <button class="btn" wx:if="{{offline}}" bindtap="openPet">听猫狗实录</button>
+    <view class="tools">
+      <button class="btn secondary reload" wx:if="{{offline}}" bindtap="connect">连接电脑</button>
+      <button class="btn secondary reload" bindtap="load">重新载入</button>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="hint waiting">正在读取电脑记录…</view>
+  <block wx:elif="{{offline}}"></block>
+  <block wx:elif="{{tab===0}}">
+    <view class="card">
+      <view class="heading">声音类型</view>
+      <view class="kind-grid">
+        <view wx:for="{{kinds}}" wx:key="*this" class="kind {{index===kind?'picked':''}}" data-index="{{index}}" bindtap="changeKind">{{item}}</view>
+      </view>
+      <view class="hint">{{descriptions[kind]}}</view>
+      <view class="line" wx:for="{{controls}}" wx:key="key">
+        <text>{{item.label}}</text>
+        <picker range="{{item.options}}" value="{{item.index}}" data-index="{{index}}" bindchange="pick">
+          <view class="selector">{{item.options[item.index]}}<text class="chev">›</text></view>
+        </picker>
+      </view>
+      <block wx:if="{{kind===3}}">
+        <view class="line desc"><text>声音描述</text><text class="hint">{{form.description.length}} / 400</text></view>
+        <textarea class="input prompt" value="{{form.description}}" placeholder="选填，如 two soft chirps followed by a pause" maxlength="400" data-name="description" bindinput="field"/>
+      </block>
+    </view>
+    <view class="card">
+      <view class="heading">生成设置</view>
+      <view class="line">
+        <text>时长</text>
+        <view class="inline"><input class="small-input" type="digit" value="{{form.duration_seconds}}" data-name="duration_seconds" bindinput="field"/><text>秒</text></view>
+      </view>
+      <view class="presets" wx:if="{{kind===3}}">
+        <block wx:for="{{presets}}" wx:key="*this">
+          <view wx:if="{{item<=maxSeconds}}" class="quick {{form.duration_seconds==item?'picked':''}}" data-value="{{item}}" bindtap="preset">{{item}} 秒</view>
+        </block>
+      </view>
+      <view class="hint">可输入 1 至 {{maxSeconds}} 秒。</view>
+      <view class="line">
+        <text>随机种子</text>
+        <view class="inline">
+          <input class="small-input seed" type="number" value="{{form.seed}}" data-name="seed" bindinput="field" maxlength="10"/>
+          <text bindtap="randomSeed" class="link">换一个</text>
+        </view>
+      </view>
+      <view class="model-note">{{note}}</view>
+      <button class="btn" bindtap="submit" loading="{{busy}}" disabled="{{busy || !ready}}">{{kind!==3 && form.variant==='both' ? '生成两段声音' : '开始生成'}}</button>
+      <view wx:if="{{!ready}}" class="link centered" bindtap="load">刷新模型状态</view>
+    </view>
+  </block>
+  <block wx:elif="{{tab===1}}">
+    <block wx:if="{{detail.length}}">
+      <view class="detail-header"><text>任务详情</text><text class="link" bindtap="collapse">收起</text></view>
+      <view class="card" wx:for="{{detail}}" wx:key="id" wx:for-index="n">
+        <view class="heading">{{item.title}}</view>
+        <view class="meta">{{item.state}} · {{item.request.duration_seconds}} 秒 · 种子 {{item.request.seed}}</view>
+        <block wx:if="{{item.audio_url}}">
+          <view class="wave {{item.audio_url===playing?'sounding':''}}" data-url="{{item.audio_url}}" bindtap="play">
+            <view wx:for="{{item.bars}}" wx:key="id" wx:for-item="bar" class="bar" style="height:{{bar.height}}%"></view>
+          </view>
+          <view class="seek">
+            <slider min="0" max="{{item.durationMs}}" value="{{playhead===item.audio_url?position:0}}" block-size="14" activeColor="#146958" backgroundColor="#dce8df" data-url="{{item.audio_url}}" data-end="{{item.durationMs}}" bindchange="seek"/>
+            <text>{{playhead===item.audio_url?elapsed:'0.0'}} / {{item.request.duration_seconds}} 秒</text>
+          </view>
+          <view class="tools">
+            <button class="btn" data-url="{{item.audio_url}}" bindtap="play">{{playing===item.audio_url?'暂停':playhead===item.audio_url?'继续':'试听'}}</button>
+            <button class="btn secondary" data-url="{{item.audio_url}}" data-file="{{item.id}}.wav" bindtap="save">保存 WAV</button>
+            <button wx:if="{{item.identify}}" class="btn secondary" data-index="{{n}}" bindtap="identify">送去识别</button>
+          </view>
+          <view class="stats">
+            <view class="stat" wx:for="{{item.stats}}" wx:key="label" wx:for-item="metric">
+              <view class="hint">{{metric.label}}</view><view>{{metric.value}}</view>
+            </view>
+          </view>
+          <view class="hint" wx:if="{{item.warnings}}">{{item.warnings}}</view>
+        </block>
+        <view wx:else class="{{item.can_cancel?'hint':'error'}}">{{item.error || item.message}}</view>
+        <view class="meta">{{item.modelText}}</view>
+        <view wx:if="{{item.treatment}}" class="meta">{{item.treatment}}</view>
+        <text class="prompt-text" user-select="{{true}}">{{item.task.prompt}}</text>
+        <view class="line">
+          <text class="link" bindtap="save" data-url="{{item.record_url}}" data-file="{{item.id}}.json">导出 JSON</text>
+          <text class="link cancel" wx:if="{{item.can_cancel}}" data-id="{{item.id}}" bindtap="cancel">取消任务</text>
+          <text class="link" wx:else data-index="{{n}}" bindtap="retry">用当前模型再生成</text>
+        </view>
+      </view>
+    </block>
+    <view class="card">
+      <view class="heading">查找声音</view>
+      <view class="hint">共 {{total}} 条记录，已生成 {{completed}} 段，处理中 {{active}} 条。</view>
+      <view wx:if="{{indexing}}" class="model-note">正在校验历史声音，完成后自动更新。</view>
+      <view wx:if="{{indexError}}" class="error">{{indexError}}</view>
+      <view class="line"><text>动物</text><picker range="{{labelOptions}}" value="{{labelIndex}}" data-name="label" bindchange="selectFilter"><view class="selector">{{labelOptions[labelIndex]}}<text class="chev">›</text></view></picker></view>
+      <view class="line"><text>方案</text><picker range="{{modelOptions}}" value="{{modelIndex}}" data-name="model" bindchange="selectFilter"><view class="selector">{{modelOptions[modelIndex]}}<text class="chev">›</text></view></picker></view>
+      <view class="line"><text>种子</text><input class="small-input seed" type="number" maxlength="10" value="{{filters.seed}}" placeholder="全部种子" bindinput="seedFilter" bindconfirm="search"/></view>
+      <view class="tools"><button class="btn secondary" bindtap="reset">重置</button><button class="btn" bindtap="search">筛选</button></view>
+    </view>
+    <view class="card">
+      <view class="heading">{{matched ? '匹配 ' + matched + ' 条记录' : indexing ? '正在载入' : '请尝试其他筛选条件'}}</view>
+      <view class="entry" wx:for="{{history}}" wx:key="id" data-id="{{item.id}}" bindtap="selectJob">
+        <view class="entry-title">{{item.title}}</view>
+        <view class="meta">{{item.modelText}}</view>
+        <view class="meta">{{item.stamp}} · {{item.request.duration_seconds}} 秒 · 种子 {{item.request.seed}}</view>
+        <view class="entry-actions">
+          <text class="link">查看详情 ›</text>
+          <text wx:if="{{item.audio_url}}" class="quick {{playing===item.audio_url?'picked':''}}" data-url="{{item.audio_url}}" catchtap="play">{{playing===item.audio_url?'暂停':playhead===item.audio_url?'继续':'试听'}}</text>
+          <text wx:else class="hint">{{item.state}}</text>
+        </view>
+      </view>
+      <view wx:if="{{matched>12}}" class="tools">
+        <button class="btn secondary" data-step="-12" disabled="{{offset===0 || dirty}}" bindtap="pageBy">上一页</button>
+        <text class="hint">{{offset+1}} 至 {{offset+history.length}}</text>
+        <button class="btn secondary" data-step="12" disabled="{{offset+12>=matched || dirty}}" bindtap="pageBy">下一页</button>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="card">
+      <view class="segments slim">
+        <view wx:for="{{profileNames}}" wx:key="*this" class="segment {{profile===index?'chosen':''}}" data-index="{{index}}" bindtap="profileChange">{{item}}</view>
+      </view>
+      <block wx:if="{{tracks.length}}">
+        <block wx:if="{{profile===2}}">
+          <view class="hint">同组声音已匹配响度。试听强度变化，或固定强度为 1 比较两种波形处理。</view>
+          <view class="tools">
+            <view class="kind {{mode==='strength'?'picked':''}}" data-mode="strength" bindtap="switchMode">微调强度</view>
+            <view class="kind {{mode==='clipping'?'picked':''}}" data-mode="clipping" bindtap="switchMode">波形处理</view>
+          </view>
+          <view class="line"><text>隐藏版本名称</text><switch checked="{{blind}}" color="#146958" bindchange="blindChange"/></view>
+        </block>
+        <view wx:else class="hint">{{profile===0?'比较采集情境或犬叫人工评分相同的配对声音。':'比较 10 类猫叫标签，每类有两组种子。'}}</view>
+        <view class="group-selector">
+          <view class="group-step" data-step="-1" bindtap="stepGroup">‹</view>
+          <picker range="{{groupNames}}" value="{{group}}" bindchange="selectGroup">
+            <view class="group-name">{{groupNames[group]}}</view>
+            <view class="hint">第 {{group+1}} 组，共 {{groupNames.length}} 组 · 点击选择</view>
+          </picker>
+          <view class="group-step" data-step="1" bindtap="stepGroup">›</view>
+        </view>
+        <view wx:for="{{tracks}}" wx:key="audio" class="track">
+          <view class="entry-title">{{item.title}}</view>
+          <view class="tools">
+            <button class="btn" data-url="{{item.audio}}" bindtap="play">{{playing===item.audio?'暂停':playhead===item.audio?'继续':'试听'}}</button>
+            <button class="btn secondary" data-url="{{item.source}}" data-file="listen-{{profile}}-{{group+1}}-{{mode}}-{{index+1}}.wav" bindtap="save">保存 WAV</button>
+          </view>
+        </view>
+        <view wx:if="{{profile===2}}" class="link centered" bindtap="review">进入匿名盲听评分 ›</view>
+      </block>
+    </view>
+    <view wx:if="{{tracks.length}}" class="card">
+      <view class="heading">实验记录</view>
+      <block wx:if="{{profile!==2}}">
+        <view class="hint">固定验证面板上的损失从训练前到训练后变化如下。</view>
+        <view class="loss">{{loss}}</view>
+        <view wx:if="{{metrics.length}}" class="hint">下表记录识别器输出与生成条件相符的次数。自然度由听者单独评价。</view>
+        <view wx:if="{{metrics.length}}" class="tr hint"><text>指标</text><text>训练前</text><text>训练后</text></view>
+        <view class="tr" wx:for="{{metrics}}" wx:key="name"><text>{{item.name}}</text><text>{{item.before}}</text><text>{{item.after}}</text></view>
+        <view class="hint">原始实验记录收录了 {{ratings}} 份人工评分。</view>
+      </block>
+      <view wx:else class="hint">62 组条件共生成 248 段声音。导出记录含版本身份，建议完成盲听后再查看。</view>
+      <button class="btn secondary reload" data-url="{{reportUrl}}" data-file="experiment-{{profile}}.json" bindtap="save">导出实验记录</button>
+    </view>
+  </block>
+  <view wx:if="{{offline || tab===0}}" class="card">
+    <view class="heading">生成样例 · 等待食物</view>
+    <view class="hint">这两段猫叫使用同一个随机种子 211。每段 5 秒，均取自原配对实验。</view>
+    <view class="tools">
+      <button wx:for="{{samples}}" wx:key="audio" class="btn {{playing===item.audio?'':'secondary'}}" data-url="{{item.audio}}" bindtap="play">{{playing===item.audio?'暂停':playhead===item.audio?'继续听':'听'}}{{item.title}}</button>
+    </view>
+  </view>
+</view>

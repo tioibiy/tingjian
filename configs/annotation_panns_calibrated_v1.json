@@ -1,0 +1,306 @@
+{
+  "schema_version": "animal-voice-annotation-config-v1",
+  "backend": "panns_cnn14_decision_level_max",
+  "model_dir": "models/panns",
+  "checkpoint": "Cnn14_DecisionLevelMax.pth",
+  "checkpoint_md5": "70539c43c18b6a289b3199c503a82c5a",
+  "checkpoint_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+  "labels_file": "class_labels_indices.csv",
+  "labels_sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429",
+  "checkpoint_url": "https://zenodo.org/records/3987831/files/Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1",
+  "source_url": "https://github.com/qiuqiangkong/audioset_tagging_cnn",
+  "sample_rate": 32000,
+  "frame_hop_seconds": 0.01,
+  "native_stride_seconds": 0.32,
+  "chunk_seconds": 8.0,
+  "context_seconds": 2.56,
+  "cpu_threads": 4,
+  "max_bytes": 104857600,
+  "max_duration_seconds": 300,
+  "max_channels": 8,
+  "max_decoded_samples": 60000000,
+  "thresholds": {
+    "on": 0.25,
+    "off": 0.15,
+    "minimum_event_seconds": 0.2,
+    "merge_gap_seconds": 0.32,
+    "silence_dbfs": -50.0,
+    "per_label": {
+      "bird": {
+        "on": 0.1,
+        "off": 0.06
+      },
+      "cat": {
+        "on": 0.1,
+        "off": 0.06
+      },
+      "cricket": {
+        "on": 0.15,
+        "off": 0.09
+      },
+      "dog": {
+        "on": 0.1,
+        "off": 0.06
+      },
+      "frog": {
+        "on": 0.35,
+        "off": 0.21
+      },
+      "rain": {
+        "on": 0.1,
+        "off": 0.06
+      },
+      "wind": {
+        "on": 0.5,
+        "off": 0.3
+      }
+    }
+  },
+  "calibration": {
+    "status": "source_insertion_proxy_calibrated",
+    "development_split": "train",
+    "selection_split": "validation",
+    "test_used_for_tuning": false,
+    "objective": "100ms source-insertion-support multilabel F1, not natural-event accuracy",
+    "candidate_accepted": true,
+    "human_review_completed": false
+  },
+  "taxonomy": [
+    {
+      "label": "dog",
+      "display_name": "狗叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Dog",
+        "Bark",
+        "Yip",
+        "Howl",
+        "Bow-wow",
+        "Growling",
+        "Whimper (dog)"
+      ]
+    },
+    {
+      "label": "cat",
+      "display_name": "猫叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Cat",
+        "Purr",
+        "Meow",
+        "Hiss",
+        "Caterwaul"
+      ]
+    },
+    {
+      "label": "cow",
+      "display_name": "牛叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Cattle, bovinae",
+        "Moo"
+      ]
+    },
+    {
+      "label": "sheep",
+      "display_name": "羊叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Sheep"
+      ]
+    },
+    {
+      "label": "goat",
+      "display_name": "山羊或咩叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Goat",
+        "Bleat"
+      ]
+    },
+    {
+      "label": "pig",
+      "display_name": "猪叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Pig",
+        "Oink"
+      ]
+    },
+    {
+      "label": "horse",
+      "display_name": "马叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Horse",
+        "Neigh, whinny"
+      ]
+    },
+    {
+      "label": "rooster",
+      "display_name": "鸡鸣",
+      "category": "animal",
+      "audioset_labels": [
+        "Chicken, rooster",
+        "Cluck",
+        "Crowing, cock-a-doodle-doo"
+      ]
+    },
+    {
+      "label": "duck",
+      "display_name": "鸭叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Duck",
+        "Quack"
+      ]
+    },
+    {
+      "label": "crow",
+      "display_name": "乌鸦叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Crow",
+        "Caw"
+      ]
+    },
+    {
+      "label": "bird",
+      "display_name": "鸟鸣",
+      "category": "animal",
+      "audioset_labels": [
+        "Bird",
+        "Bird vocalization, bird call, bird song",
+        "Chirp, tweet",
+        "Squawk",
+        "Coo",
+        "Hoot"
+      ]
+    },
+    {
+      "label": "frog",
+      "display_name": "蛙叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Frog",
+        "Croak"
+      ]
+    },
+    {
+      "label": "cricket",
+      "display_name": "蟋蟀鸣叫",
+      "category": "animal",
+      "audioset_labels": [
+        "Cricket"
+      ]
+    },
+    {
+      "label": "insect",
+      "display_name": "昆虫声",
+      "category": "animal",
+      "audioset_labels": [
+        "Insect",
+        "Mosquito",
+        "Fly, housefly",
+        "Buzz",
+        "Bee, wasp, etc."
+      ]
+    },
+    {
+      "label": "wind",
+      "display_name": "风声",
+      "category": "environment",
+      "audioset_labels": [
+        "Wind",
+        "Rustling leaves",
+        "Wind noise (microphone)"
+      ]
+    },
+    {
+      "label": "rain",
+      "display_name": "雨声",
+      "category": "environment",
+      "audioset_labels": [
+        "Rain",
+        "Raindrop",
+        "Rain on surface"
+      ]
+    },
+    {
+      "label": "water",
+      "display_name": "水声",
+      "category": "environment",
+      "audioset_labels": [
+        "Water",
+        "Stream",
+        "Waterfall",
+        "Ocean",
+        "Waves, surf",
+        "Splash, splatter"
+      ]
+    },
+    {
+      "label": "thunder",
+      "display_name": "雷声",
+      "category": "environment",
+      "audioset_labels": [
+        "Thunderstorm",
+        "Thunder"
+      ]
+    },
+    {
+      "label": "traffic",
+      "display_name": "道路交通声",
+      "category": "environment",
+      "audioset_labels": [
+        "Traffic noise, roadway noise",
+        "Car",
+        "Truck",
+        "Motorcycle"
+      ]
+    },
+    {
+      "label": "engine",
+      "display_name": "发动机声",
+      "category": "environment",
+      "audioset_labels": [
+        "Engine",
+        "Engine starting",
+        "Idling",
+        "Accelerating, revving, vroom"
+      ]
+    },
+    {
+      "label": "fire",
+      "display_name": "燃烧声",
+      "category": "environment",
+      "audioset_labels": [
+        "Fire",
+        "Crackle"
+      ]
+    },
+    {
+      "label": "speech",
+      "display_name": "人声",
+      "category": "human",
+      "audioset_labels": [
+        "Speech",
+        "Male speech, man speaking",
+        "Female speech, woman speaking",
+        "Child speech, kid speaking",
+        "Conversation",
+        "Chatter",
+        "Crowd",
+        "Hubbub, speech noise, speech babble"
+      ]
+    },
+    {
+      "label": "music",
+      "display_name": "音乐",
+      "category": "music",
+      "audioset_labels": [
+        "Music"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bird-call-lab"
+version = "0.1.0"
+description = "Recording-grouped bird species and vocalization-type recognition"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "scikit-learn>=1.4", "soundfile>=0.13"]
+
+[project.optional-dependencies]
+beats = ["torch==2.8.0", "torchaudio==2.8.0"]
+birdnet = ["ai-edge-litert==2.3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

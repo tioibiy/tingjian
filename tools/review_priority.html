@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫狗声音核听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#1c3335;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:900px;padding:24px 16px;margin:auto}h1{font-size:25px;margin:0}h2{margin:0;font-size:20px}
+section{background:white;border:1px solid #d9e2e0;border-radius:15px;padding:20px;margin-top:16px}
+header,.row,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header,footer{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:14px;margin:16px 0}
+button,input,select,textarea{font:inherit;padding:8px 12px;border:1px solid #bacdca;border-radius:8px;background:white;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover{border-color:#116456}button:disabled{opacity:.45;cursor:default}
+input,textarea,label select,audio{width:100%}audio{margin:12px 0 4px}textarea{display:block;resize:vertical}
+label,small,p{font-size:14px;color:#496261}p{margin:8px 0}label{display:block}label input,label select,textarea{color:#1c3335;margin-top:5px;font-size:16px}
+.primary{background:#126959;color:white;border-color:#126959}a{color:#176859}#feedback{color:#924016;font-weight:600;min-height:22px}#stats{color:#166354;font-weight:600}#jump{flex:1;min-width:160px}
+@media(max-width:600px){main{padding:16px 10px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.row{gap:8px}}
+</style>
+<main>
+  <header><h1>猫狗声音核听</h1><button id="export">导出核听记录</button></header>
+  <p id="stats"></p>
+  <p>首批按上传者分散选取。剔除后自动补入同组候补，所有判断由你填写。播放建议片段，听清后可自行调整边界。</p>
+  <div class="row"><button id="prev">上一条</button><select id="jump" aria-label="选择录音"></select><button id="next">下一条</button></div>
+  <section>
+    <header><h2 id="who"></h2><small id="detail"></small></header>
+    <audio id="audio" controls preload="metadata"></audio>
+    <div class="row"><button id="clip" class="primary">播放片段</button><button id="full">从头听原音</button><button id="reset">恢复建议边界</button></div>
+    <div class="grid">
+      <label>起点，秒<input id="start_seconds" type="number" min="0" step=".001"></label>
+      <label>终点，秒<input id="end_seconds" type="number" min="0" step=".001"></label>
+      <label>听到的动物<select id="observed_animal"><option value="">请选择</option><option value="cat">猫</option><option value="dog">狗</option><option value="other">其他或混合</option></select></label>
+      <label>叫声类型<input id="call_type" placeholder="按实际声音填写"></label>
+    </div>
+    <div class="grid">
+      <label>自然度，5分最自然<select id="naturalness"><option value="">请选择</option></select></label>
+      <label>人声，0分为听不到<select id="speech_contamination"><option value="">请选择</option></select></label>
+      <label>音乐，0分为听不到<select id="music_contamination"><option value="">请选择</option></select></label>
+      <label>审核人<input id="reviewer" autocomplete="off"></label>
+    </div>
+    <label>用英文描述选中片段里听见的声音<textarea id="caption" rows="2"></textarea></label>
+    <p>保留标准为动物与标签相符，片段时长0.3至5秒，自然度至少4分，人声与音乐均为0分。</p>
+    <p id="feedback" role="status"></p>
+    <footer><button id="reject">剔除并查看候补</button><button id="undo">撤回结论</button><button class="primary" id="accept">确认目标并保留</button></footer>
+  </section>
+  <p id="state"></p>
+  <p>本页单独暂存草稿。导出的JSON包含已保留和已剔除的记录。<a href="review.html">查看原始审核页</a></p>
+  <details><summary>选段和来源</summary><p id="origin"></p><p>模型按约0.32秒的步长给出候选位置，排序参考目标动物和背景干扰。录音来自FSD50K，原始标注覆盖整段录音。</p></details>
+</main>
+<script>
+"use strict";
+const rows=__QUEUE_DATA__;
+const $=id=>document.getElementById(id), audio=$("audio"), key="generation-quality-priority-v1";
+const fields=["start_seconds","end_seconds","observed_animal","call_type","naturalness","speech_contamination","music_contamination","reviewer","caption"];
+const numeric=new Set(["start_seconds","end_seconds","naturalness","speech_contamination","music_contamination"]);
+const names={cat:"猫",dog:"狗",train:"训练",validation:"验证",pending:"待核听",accept:"已保留",reject:"已剔除"};
+let drafts={}, index=0, stopAt=null, frame=0, storage=true;
+try{
+  const prior=JSON.parse(localStorage.getItem(key)||"{}");
+  for(const r of rows)if(prior[r.audio_id]?.source_sha256===r.sha256)drafts[r.audio_id]=prior[r.audio_id];
+}catch(e){storage=false}
+function persist(){
+  try{localStorage.setItem(key,JSON.stringify(drafts))}catch(e){storage=false}
+  $("state").textContent=storage?"当前浏览器自动暂存。换设备前请导出记录。":"浏览器限制本地暂存，请在关闭页面前导出记录。";
+}
+function status(r){return drafts[r.audio_id]?.decision||"pending"}
+function sameGroup(a,b){return a.label===b.label&&a.split===b.split}
+function accepted(r){return rows.filter(x=>sameGroup(x,r)&&status(x)==="accept").length}
+function quota(r){return r.split==="train"?10:3}
+function update(){
+  const stats=[];
+  rows.forEach((r,i)=>{
+    if(r.group_rank===1)stats.push(names[r.label]+names[r.split]+" "+accepted(r)+"/"+quota(r));
+    $("jump").options[i].textContent=(r.first_batch?"首批":"候补")+" · "+names[r.label]+names[r.split]+" "+r.group_rank+" · "+names[status(r)];
+  });
+  $("stats").textContent="已保留　"+stats.join("　");
+  $("who").textContent=names[rows[index].label]+" · "+names[rows[index].split]+" · "+names[status(rows[index])];
+  $("undo").disabled=status(rows[index])==="pending";
+}
+function show(i){
+  audio.pause(); stopAt=null; cancelAnimationFrame(frame);
+  index=i;const r=rows[i];
+  $("jump").selectedIndex=i;$("prev").disabled=i===0;$("next").disabled=i===rows.length-1;
+  const d=drafts[r.audio_id]||{};
+  for(const k of fields)$(k).value=d[k]??(k==="start_seconds"||k==="end_seconds"?r[k]:"");
+  $("detail").textContent="#"+r.source_id+" · 全长 "+r.duration_seconds.toFixed(3)+" 秒";
+  $("origin").textContent=r.author+" · "+r.license+" · "+r.source_url;
+  $("feedback").textContent="";
+  audio.src=r.audio_relpath; update();
+}
+function read(){
+  const r=rows[index], d={audio_id:r.audio_id,source_sha256:r.sha256,decision:"pending",target_confirmed:false};
+  for(const k of fields){const v=$(k).value.trim(); d[k]=numeric.has(k)&&v!==""?Number(v):v}
+  return d;
+}
+function validRange(d,r){
+  return Number.isFinite(d.start_seconds)&&Number.isFinite(d.end_seconds)&&d.start_seconds>=0&&
+    d.end_seconds<=r.duration_seconds+1e-6&&d.end_seconds-d.start_seconds>=.3&&d.end_seconds-d.start_seconds<=5.000001;
+}
+function edit(){
+  const d=read();drafts[d.audio_id]=d;persist();update();
+  $("feedback").textContent="当前记录为草稿，确认后写入导出文件。";
+}
+function finish(decision){
+  const r=rows[index], d=read();
+  if(decision==="accept"){
+    if(!validRange(d,r))return $("feedback").textContent="请在录音范围内选择0.3至5秒。";
+    if(d.observed_animal!==r.label||!d.call_type)return $("feedback").textContent="请确认目标动物，填写叫声类型。";
+    if(![4,5].includes(d.naturalness)||d.speech_contamination!==0||d.music_contamination!==0)
+      return $("feedback").textContent="请核对保留标准和实际评分。";
+    if(!d.reviewer||d.caption.length<8)return $("feedback").textContent="请填写审核人和至少8个字符的英文描述。";
+    d.target_confirmed=true;
+  }
+  d.decision=decision;d.reviewed_at=new Date().toISOString();drafts[r.audio_id]=d;persist();update();
+  const needed=x=>status(x)==="pending"&&accepted(x)<quota(x);
+  let i=decision==="reject"?rows.findIndex(x=>!x.first_batch&&sameGroup(x,r)&&needed(x)):-1;
+  if(i<0)i=rows.findIndex(needed);
+  if(i>=0)show(i);else $("feedback").textContent="记录已保存，请核对各组数量并导出。";
+}
+function monitor(){
+  if(stopAt===null||audio.paused)return;
+  if(audio.currentTime>=stopAt){audio.pause();stopAt=null;return}
+  frame=requestAnimationFrame(monitor);
+}
+async function play(clip){
+  const d=read();
+  if(clip&&!validRange(d,rows[index]))return $("feedback").textContent="请先检查片段起点和终点。";
+  audio.pause();cancelAnimationFrame(frame);stopAt=clip?d.end_seconds:null;
+  try{audio.currentTime=clip?d.start_seconds:0;await audio.play()}
+  catch(e){if(e.name!=="AbortError")$("feedback").textContent="请检查同目录的audio文件夹及原音文件。"}
+}
+audio.onplay=()=>{cancelAnimationFrame(frame);monitor()};
+audio.onended=()=>{stopAt=null};
+for(const k of ["naturalness","speech_contamination","music_contamination"]){
+  for(const n of k==="naturalness"?[1,2,3,4,5]:[0,1,2,3])$(k).add(new Option(String(n),String(n)));
+}
+for(const k of fields)$(k).oninput=edit;
+rows.forEach((_,i)=>$("jump").add(new Option("",String(i))));
+$("jump").onchange=()=>show($("jump").selectedIndex);
+$("prev").onclick=()=>show(index-1);$("next").onclick=()=>show(index+1);
+$("reset").onclick=()=>{for(const k of ["start_seconds","end_seconds"])$(k).value=rows[index][k];edit()};
+$("clip").onclick=()=>play(true);$("full").onclick=()=>play(false);
+$("accept").onclick=()=>finish("accept");$("reject").onclick=()=>finish("reject");$("undo").onclick=edit;
+$("export").onclick=()=>{
+  const reviews=rows.filter(r=>["accept","reject"].includes(status(r))).map(r=>drafts[r.audio_id]);
+  if(!reviews.length)return $("feedback").textContent="请先完成至少一条核听。";
+  const blob=new Blob([JSON.stringify({schema:"generation-quality-human-review-v3",reviews},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="human_reviews_priority.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+show(Math.max(0,rows.findIndex(r=>status(r)==="pending"&&accepted(r)<quota(r))));
+$("state").textContent=storage?"当前浏览器自动暂存。换设备前请导出记录。":"浏览器限制本地暂存，请在关闭页面前导出记录。";
+</script>
+</html>
