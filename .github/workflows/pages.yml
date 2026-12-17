@@ -1,25 +1,36 @@
-name: Import verified Tingjian sources
+name: Verify and deploy Tingjian
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
-  import:
-    if: github.repository == 'tioibiy/tingjian' && github.ref == 'refs/heads/main'
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify archive and all 397 staged source objects
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo '7763f2de0805eaedcf96e8db9d61259d0af9762c87178d7113c1f479db0fbb4c  tingjian-source.zip' | sha256sum --check
-          unzip -q tingjian-source.zip
-          git rm -- tingjian-source.zip
-          git add -f -- .
-          git ls-files --stage -z -- . ':(exclude).github' | sha256sum | grep '^5f7a374474854dec791bff8ada5d69ee7ffec56878a8fe139885e69c93d244c4 '
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import reviewed source tree with browser workbench and WeChat mini program'
-          git push origin HEAD:main
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and build
+        run: python3 -B validation/release.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  publish:
+    needs: build
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
